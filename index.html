@@ -73,6 +73,22 @@ th{font-size:13.5px;color:var(--mute);font-weight:700}
 td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .b svg{width:20px;height:20px;flex:none}
 tr.marker td{background:light-dark(#fff3df,#3a2a10)}
+.ov{padding:14px 16px}.ovu+.ovu{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-block;border-radius:99px;padding:5px 12px;font-size:14px;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);white-space:nowrap}
+.chip.full{background:var(--okbg);border-color:var(--ok)}.chip.part{background:light-dark(#fff3df,#3a2a10);border-color:var(--orange)}.chip.none{color:var(--mute)}
+.chip.sm{font-size:12.5px;padding:2px 9px}
+.ucard{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:14px 0;overflow:hidden}
+.ubar{background:var(--orange);color:#fff;padding:10px 16px;font-weight:800;font-size:19px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.ubar small{font-weight:700;font-size:14px;opacity:.95}
+table.vt td{padding:7px 12px}
+tr.sech td{background:light-dark(#fbfcfe,#151a21);border-top:2px solid var(--line);padding-top:16px}
+.sect{font-weight:800;font-size:20px}
+tr.pgh td{padding:6px 12px;border-bottom:1px dashed var(--line)}
+.pgno{display:inline-block;min-width:4.5em;font-weight:800;color:var(--blue);margin-right:10px}
+:root[data-theme=dark] .pgno{color:#9cc4ff}
+tr.rel td:first-child{box-shadow:inset 4px 0 0 var(--ok)}
+tr.fence td{text-align:center;font-weight:800;color:var(--orange);font-size:13.5px;border-top:3px dashed var(--orange);border-bottom:3px dashed var(--orange);background:light-dark(#fffaf1,#2a2110)}
 tr.later td{opacity:.45}
 .sec-h{display:flex;align-items:center;gap:8px;margin:22px 0 6px;font-weight:800;font-size:17px}
 .sec-h .dot{width:12px;height:12px;border-radius:50%;flex:none}
@@ -132,7 +148,7 @@ dialog::backdrop{background:#0007}
 <script>
 {
 // ===================================================================== Daten
-const BUILTIN = [{"unit":1,"title":"Together again","source":"Schulbuch S. 164–167","entries":[{"id":"u01-001","section":"Unit 1","page":8,"en":"at the seaside","de":"am Meer, an der See","ex":"Holidays at the seaside are great!"},{"id":"u01-002","section":"Unit 1","page":8,"en":"sunny","de":"sonnig","ex":"It's sunny."},{"id":"u01-003","section":"Unit 1","page":8,"en":"Spain","de":"Spanien"},{"id":"u01-004","section":"Unit 1","page":8,"en":"stadium","de":"Stadion"},{"id":"u01-005","section":"Unit 1","page":8,"en":"sentence","de":"Satz","ex":"\"At night\" is a phrase, but \"I sleep at night.\" is a sentence."},{"id":"u01-006","section":"Unit 1","page":8,"en":"mountain","de":"Berg"},{"id":"u01-007","section":"Unit 1","page":8,"en":"Turkey","de":"die Türkei","ex":"She's from Turkey. = Sie ist aus der Türkei."},{"id":"u01-008","section":"Unit 1","page":8,"en":"Munich","de":"München"},{"id":"u01-009","section":"Unit 1","page":8,"en":"weather","de":"Wetter"},{"id":"u01-010","section":"Unit 1","page":8,"en":"fantastic","de":"fantastisch"},{"id":"u01-011","section":"Unit 1","page":8,"en":"rainy","de":"regnerisch","ex":"It's rainy."},{"id":"u01-012","section":"Unit 1","page":8,"en":"last week","de":"vorige/letzte Woche"},{"id":"u01-013","section":"Theme 1","page":10,"en":"Nice to be together again.","de":"Schön, wieder zusammen zu sein.","ex":"It's always nice to see you!","deA":["Schön, wieder zusammen zu sein","Schön, wieder zusammen zu sein!"]},{"id":"u01-014","section":"Theme 1","page":10,"en":"Give me five!","de":"Gib mir fünf!","deHint":"Aufforderung, gegen die erhobene Hand des Gegenübers zu klatschen"},{"id":"u01-015","section":"Theme 1","page":10,"en":"guys (pl)","de":"Leute","deHint":"als Anrede verwendet"},{"id":"u01-016","section":"Theme 1","page":10,"en":"yeah (infml)","de":"ja"},{"id":"u01-017","section":"Theme 1","page":10,"en":"the US (= the United States)","de":"die USA, die Vereinigten Staaten","enA":["the US","the United States","the USA"]},{"id":"u01-018","section":"Theme 1","page":10,"en":"(to) read: I read","de":"lesen: ich las, ich habe gelesen","ex":"I always read in bed. – Yesterday I read a comic.","enA":["read","I read"]},{"id":"u01-019","section":"Theme 1","page":11,"en":"factory","de":"Fabrik"},{"id":"u01-020","section":"Theme 1","page":11,"en":"easy","de":"einfach, leicht","ex":"This exercise isn't hard. It's really easy."},{"id":"u01-021","section":"Theme 1","page":11,"en":"strict","de":"streng, strikt","ex":"Our maths teacher is very nice and not too strict."},{"id":"u01-022","section":"Theme 1","page":11,"en":"alone","de":"allein(e)","ex":"Are you alone in the house? Is your family not at home?"},{"id":"u01-023","section":"Theme 1","page":11,"en":"at lunchtime","de":"mittags, zur Mittagszeit"},{"id":"u01-024","section":"Theme 2","page":12,"en":"(to) join","de":"mitmachen (bei); (einem Klub) beitreten","ex":"This year I'd like to join the science club."},{"id":"u01-025","section":"Theme 2","page":12,"en":"I'd like to (= I would like to) join","de":"ich würde / möchte gern mitmachen","ex":"I'd like to ◄► I wouldn't like to","enA":["I'd like to join","I would like to join"],"deA":["ich würde gern mitmachen","ich möchte gern mitmachen","ich würde gerne mitmachen","ich möchte gerne mitmachen"]},{"id":"u01-026","section":"Theme 2","page":12,"en":"interesting","de":"interessant","ex":"This book is great. It's very interesting."},{"id":"u01-027","section":"Theme 2","page":12,"en":"also","de":"auch","ex":"I like coffee and I like tea too. = I like coffee and I also like tea."},{"id":"u01-028","section":"Theme 2","page":12,"en":"adventure","de":"Abenteuer"},{"id":"u01-029","section":"Theme 2","page":12,"en":"sports hall","de":"Sporthalle"},{"id":"u01-030","section":"Theme 2","page":12,"en":"(to) act","de":"Theater spielen; schauspielern"},{"id":"u01-031","section":"Theme 2","page":12,"en":"(to) learn","de":"lernen","ex":"Bands are cool. I'd like to learn to play the guitar!"},{"id":"u01-032","section":"Theme 2","page":13,"en":"Which club?","de":"Welcher Klub?","ex":"Which club would you like to join?"},{"id":"u01-033","section":"Theme 2","page":13,"en":"dream","de":"Traum","ex":"your dream holiday = dein Traum-Urlaub"},{"id":"u01-034","section":"Theme 2","page":13,"en":"more","de":"mehr, weitere","ex":"Can we go now? – No, I need some more time, please."},{"id":"u01-035","section":"Theme 2","page":13,"en":"table tennis","de":"Tischtennis"},{"id":"u01-036","section":"Theme 2","page":13,"en":"(to) put in, simple past: put","de":"einsetzen","ex":"Look at the text and put in the right words, please."},{"id":"u01-037","section":"Story","page":14,"en":"sad","de":"traurig","ex":"happy ◄► sad"},{"id":"u01-038","section":"Story","page":14,"en":"into the classroom","de":"ins Klassenzimmer (hinein)"},{"id":"u01-039","section":"Story","page":14,"en":"(to) sit: he sat","de":"er saß; er setzte sich (hin)","enA":["he sat"]},{"id":"u01-040","section":"Story","page":14,"en":"(to) feel: she felt sad","de":"sie fühlte sich traurig","enA":["she felt sad"]},{"id":"u01-041","section":"Story","page":14,"en":"lonely","de":"einsam","ex":"lonely = einsam – alone = allein"},{"id":"u01-042","section":"Story","page":14,"en":"(to) wait (for)","de":"warten (auf)","ex":"She waited for Luca, but he didn't come."},{"id":"u01-043","section":"Story","page":14,"en":"(to) think of/about, simple past: thought","de":"denken an","ex":"I feel happy when I think about my holiday in Spain."},{"id":"u01-044","section":"Story","page":14,"en":"the next day","de":"am nächsten Tag","ex":"last week – this week – next week"},{"id":"u01-045","section":"Story","page":14,"en":"(to) look","de":"aussehen","ex":"1. schauen: Look, there's Mia! 2. aussehen: She looks very sad."},{"id":"u01-046","section":"Story","page":14,"en":"eye","de":"Auge"},{"id":"u01-047","section":"Story","page":14,"en":"(to) be/feel sorry for sb.","de":"Mitleid mit jm. haben","ex":"Tom has lots of problems. I really feel sorry for him."},{"id":"u01-048","section":"Story","page":15,"en":"(to) cry","de":"weinen","ex":"The baby cried a lot. – He's crying."},{"id":"u01-049","section":"Story","page":15,"en":"(to) die","de":"sterben","ex":"She died last year."},{"id":"u01-050","section":"Story","page":15,"en":"that's why","de":"deswegen","ex":"Ellie was alone. That's why she felt lonely."},{"id":"u01-051","section":"Story","page":15,"en":"(to) understand, simple past: understood","de":"verstehen"},{"id":"u01-052","section":"Story","page":15,"en":"just like Berry","de":"genau wie Berry","ex":"You look just like your father."},{"id":"u01-053","section":"Story","page":15,"en":"better","de":"besser","ex":"good – better – best"},{"id":"u01-054","section":"Focus on language","page":16,"en":"aunt","de":"Tante","ex":"Your mother's or father's sister is your aunt."},{"id":"u01-055","section":"Focus on language","page":16,"en":"(to) meet sb.","de":"jn. abholen","ex":"I'll meet you at the airport. = Ich hole dich vom Flughafen ab."},{"id":"u01-056","section":"Focus on language","page":16,"en":"diner (AE)","de":"Imbissstube, Lokal"},{"id":"u01-057","section":"Focus on language","page":16,"en":"veggie (= vegetarian)","de":"vegetarisch; Vegetarier/in"},{"id":"u01-058","section":"Focus on language","page":17,"en":"(to) make friends, simple past: made","de":"Freunde finden","ex":"I made a new friend. (= Ich fand einen neuen Freund/eine neue Freundin.)"},{"id":"u01-059","section":"Focus on language","page":17,"en":"perhaps","de":"vielleicht","ex":"I'm not sure, but perhaps I can help you."},{"id":"u01-060","section":"Focus on language","page":18,"en":"jealous (of)","de":"eifersüchtig (auf); neidisch (auf)","ex":"She is jealous of her baby brother because she thinks her parents love him more."},{"id":"u01-061","section":"Focus on language","page":18,"en":"at first","de":"zuerst, am Anfang","ex":"At first I didn't really like Jill, but now she's my best friend."},{"id":"u01-062","section":"Focus on language","page":19,"en":"smile; (to) smile","de":"lächeln; (das) Lächeln","ex":"(to) smile at sb. = jn. anlächeln"},{"id":"u01-063","section":"Focus on language","page":19,"en":"player","de":"Spieler/in"},{"id":"u01-064","section":"Focus on language","page":21,"en":"(to) win, simple past: won","de":"gewinnen"},{"id":"u01-065","section":"Focus on language","page":22,"en":"rule","de":"Regel, Vorschrift"},{"id":"u01-066","section":"Focus on language","page":22,"en":"(to) wear, simple past: wore","de":"tragen, anhaben","deHint":"Kleidung","ex":"At some British schools students must wear a uniform."},{"id":"u01-067","section":"Focus on language","page":22,"en":"mustn't do","de":"nicht tun dürfen","ex":"You mustn't wear trainers at school.","enA":["mustn't do","must not do"]},{"id":"u01-068","section":"Focus on language","page":22,"en":"skirt","de":"Rock"},{"id":"u01-069","section":"Focus on language","page":22,"en":"etc.","de":"usw. (und so weiter)","enHint":"aus dem Lateinischen","deA":["usw","usw.","und so weiter"]},{"id":"u01-070","section":"Focus on language","page":23,"en":"Oh dear!","de":"Oje!"},{"id":"u01-071","section":"Focus on language","page":23,"en":"surprised","de":"überrascht"}]}];
+const BUILTIN = [];
 const KEY = "vokabeltrainer-englisch-v1";
 const SECTION_COLORS = {"Unit 1": "#f39200", "Theme 1": "#f39200", "Theme 2": "#f39200", "Story": "#f39200", "Focus on language": "#2a8fd6"};
 // Lehrer-/PC-Modus nur in der lokalen Datei; über den Online-Link (Handys) läuft der Schülermodus
@@ -364,7 +380,7 @@ function renderToday() {
       ${fin ? `<div class="stat"><b>${firstOk}</b>gleich beim ersten Mal richtig</div>` : ""}
     </div>
     <div class="bar"><i style="width:${total ? done / total * 100 : 0}%"></i></div>
-    ${!total ? `<div class="card"><p>Heute steht nichts an. Lege unter <b>Vokabeln</b> fest, bis zu welcher Vokabel ihr im Unterricht seid.</p></div>` :
+    ${!total ? `<div class="card"><p>${TEACHER ? "Heute steht nichts an. Lege unter <b>Vokabeln</b> fest, bis zu welcher Vokabel ihr im Unterricht seid." : entries().length ? "Heute steht nichts an." : "Die Vokabeln werden geladen … Bitte mit Internetverbindung öffnen."}</p></div>` :
       fin ? `<div class="card"><p>Super! ${firstBad ? `<b>${firstBad}</b> Vokabel${firstBad > 1 ? "n kommen" : " kommt"} morgen noch einmal dran.` : "Alles beim ersten Versuch richtig."}</p>
              <div class="row">${!TEACHER ? `<button class="b" id="rep">Bericht senden</button>` : ""}<button class="b sec" id="extra">Freiwillig weiterüben</button></div></div>` :
       `<div class="row"><button class="b" id="start">${done ? "Weiter üben" : "Los geht's"}</button></div>
@@ -559,28 +575,77 @@ function testHistory() {
 }
 
 // ===================================================================== Vokabelliste + Lernstand
+// Gliederung wie im Schulbuch: Unit → Abschnitt (Einstieg, Theme, Story, Focus on language) → Seite
+function outline() {
+  const all = entries(), units = [];
+  all.forEach((e, i) => {
+    let u = units[units.length - 1];
+    if (!u || u.unit !== e.unit) units.push(u = {unit: e.unit, title: e.unitTitle, secs: []});
+    let s = u.secs[u.secs.length - 1];
+    if (!s || s.name !== e.section) u.secs.push(s = {name: e.section, key: `u${e.unit}-${e.section}`.replace(/\W+/g, "-").toLowerCase(), pages: []});
+    let p = s.pages[s.pages.length - 1];
+    if (!p || p.page !== e.page) s.pages.push(p = {page: e.page, items: []});
+    p.items.push({e, i});
+  });
+  for (const u of units) for (const s of u.secs) { s.items = s.pages.flatMap(p => p.items); s.from = s.pages[0].page; s.to = s.pages[s.pages.length - 1].page; }
+  return {all, units};
+}
+const pages = (a, b) => a === b ? `S. ${a}` : `S. ${a}–${b}`;
 function renderList() {
-  const el = $("#tab-list"), all = entries();
+  const el = $("#tab-list"), o = outline(), all = o.all;
   const mi = S.marker ? all.findIndex(e => e.id === S.marker) : all.length - 1;
+  // Schüler sehen nur freigegebene Vokabeln
+  const units = TEACHER ? o.units : o.units.map(u => ({...u, secs: u.secs.map(s => ({...s, pages: s.pages.map(p => ({...p, items: p.items.filter(x => x.i <= mi)})).filter(p => p.items.length)}))
+    .filter(s => s.pages.length).map(s => ({...s, items: s.pages.flatMap(p => p.items), from: s.pages[0].page, to: s.pages[s.pages.length - 1].page}))})).filter(u => u.secs.length);
+  const rel = s => s.items.filter(x => x.i <= mi).length;
+  const chip = s => { const r = rel(s), n = s.items.length, cls = r === n ? "full" : r ? "part" : "none";
+    return `<a class="chip ${cls}" href="#${s.key}" data-jump="${s.key}"><b>${esc(secName({section: s.name}))}</b> ${pages(s.from, s.to)} · ${r}/${n}</a>`; };
   el.innerHTML = `<h2>Vokabeln</h2>
-    ${TEACHER ? `<p>Lege fest, bis zu welcher Vokabel ihr im Unterricht gekommen seid: <b>„bis hier“</b> bei der letzten neuen Vokabel antippen. Nur Vokabeln bis zu dieser Markierung werden abgefragt.</p>` : `<p class="muted">Abgefragt werden alle Vokabeln bis zur markierten Zeile. Den Lernstand legt deine Lehrkraft bzw. deine Eltern fest.</p>`}
-    <input type="text" id="q" placeholder="Suchen (englisch oder deutsch) …" aria-label="Vokabeln durchsuchen">
+    ${TEACHER ? `<p>Gib frei, was im Unterricht dran war: <b>„bis hier“</b> bei einer Vokabel, <b>„bis Seitenende“</b> bei einer Seite oder <b>„ganzen Abschnitt“</b> bei Theme, Story usw. Abgefragt wird nur bis zur Freigabe-Grenze.</p>`
+      : `<p class="muted">Abgefragt werden alle Vokabeln bis zur Freigabe-Grenze. Den Lernstand legt deine Lehrkraft bzw. deine Eltern fest.</p>`}
+    <div class="card ov">${units.map(u => { const n = u.secs.reduce((a, s) => a + s.items.length, 0), r = u.secs.reduce((a, s) => a + rel(s), 0);
+      return `<div class="ovu"><div class="row" style="justify-content:space-between"><b>Unit ${u.unit}: ${esc(u.title)}</b><span class="muted">${pages(u.secs[0].from, u.secs[u.secs.length - 1].to)} · ${r} von ${n} freigegeben</span></div>
+        <div class="bar" style="margin:6px 0 8px"><i style="width:${r / n * 100}%"></i></div><div class="chips">${u.secs.map(chip).join("")}</div></div>`; }).join("")}
+      ${TEACHER ? `<p class="muted" style="margin:8px 0 0"><span class="chip full sm">ganz freigegeben</span> <span class="chip part sm">teilweise</span> <span class="chip none sm">noch nicht dran</span></p>` : ""}
+    </div>
+    <div class="row" style="margin:14px 0 6px"><input type="text" id="q" class="grow" placeholder="Suchen (englisch oder deutsch) …" aria-label="Vokabeln durchsuchen"><button class="b sec" id="toM">Zur Freigabe-Grenze</button></div>
     <div id="vl"></div>`;
+  const status = (e, i) => { const c = card(e.id);
+    return i > mi ? `<span class="st n">noch nicht dran</span>` : !c.seen ? `<span class="st n">neu</span>` : c.box === 0 ? `<span class="st w">falsch</span>` : c.box >= 3 ? `<span class="st k">sicher</span>` : `<span class="st l">im Lernen</span>`; };
   const draw = () => {
-    const q = $("#q").value.trim().toLowerCase();
-    let html = "", lastU = null, lastS = null;
-    all.forEach((e, i) => {
-      if (q && !(e.en + " " + e.de).toLowerCase().includes(q)) return;
-      if (e.unit !== lastU) { html += (lastU !== null ? "</tbody></table></div>" : "") + `<h3>Unit ${e.unit}: ${esc(e.unitTitle)}</h3><div class="card" style="padding:4px 12px"><table><thead><tr><th>Englisch</th><th>Deutsch</th><th class="r hide-s">S.</th><th>Stand</th><th></th></tr></thead><tbody>`; lastU = e.unit; lastS = null; }
-      if (e.section !== lastS) { html += `<tr><td colspan="5"><div class="sec-h"><span class="dot" style="background:${SECTION_COLORS[e.section] || "#f39200"}"></span>${esc(secName(e))}</div></td></tr>`; lastS = e.section; }
-      const c = card(e.id);
-      const st = i > mi ? `<span class="st n">noch nicht dran</span>` : !c.seen ? `<span class="st n">neu</span>` : c.box === 0 ? `<span class="st w">falsch</span>` : c.box >= 3 ? `<span class="st k">sicher</span>` : `<span class="st l">im Lernen</span>`;
-      html += `<tr class="${i === mi ? "marker" : i > mi ? "later" : ""}"><td lang="en"><b>${esc(e.en)}</b></td><td>${esc(e.de)}</td><td class="r hide-s">${e.page}</td><td>${st}</td><td>${TEACHER ? `<button class="mini" data-m="${e.id}">${i === mi ? "★ bis hier" : "bis hier"}</button>` : i === mi ? "★" : ""}</td></tr>`;
+    const q = $("#q").value.trim().toLowerCase(), hit = e => !q || (e.en + " " + e.de).toLowerCase().includes(q);
+    let html = "";
+    for (const u of units) {
+      const secs = u.secs.filter(s => s.items.some(x => hit(x.e))); if (!secs.length) continue;
+      html += `<div class="ucard"><div class="ubar"><span>Unit ${u.unit}: ${esc(u.title)}</span><small>${pages(u.secs[0].from, u.secs[u.secs.length - 1].to)}</small></div><div class="scroll"><table class="vt"><tbody>`;
+      for (const s of secs) {
+        const last = s.items[s.items.length - 1];
+        html += `<tr class="sech" id="${s.key}"><td colspan="4"><div class="row" style="justify-content:space-between">
+          <span class="sect" style="color:${SECTION_COLORS[s.name] || "var(--orange)"}">${esc(secName({section: s.name}))}</span>
+          <span class="muted">${pages(s.from, s.to)} · ${s.items.length} Vokabeln · ${rel(s)} freigegeben</span>
+          ${TEACHER ? `<button class="mini" data-m="${last.e.id}">ganzen Abschnitt freigeben</button>` : ""}</div></td></tr>`;
+        for (const p of s.pages) {
+          const its = p.items.filter(x => hit(x.e)); if (!its.length) continue;
+          const pl = p.items[p.items.length - 1];
+          html += `<tr class="pgh"><td colspan="4"><span class="pgno">S. ${p.page}</span>${TEACHER ? `<button class="mini" data-m="${pl.e.id}">bis Seitenende freigeben</button>` : ""}</td></tr>`;
+          for (const {e, i} of its) {
+            html += `<tr class="${i === mi ? "marker" : i > mi ? "later" : "rel"}"><td lang="en"><b>${esc(e.en)}</b></td><td>${esc(e.de)}</td><td>${status(e, i)}</td><td class="r">${TEACHER ? `<button class="mini" data-m="${e.id}">${i === mi ? "★ bis hier" : "bis hier"}</button>` : i === mi ? "★" : ""}</td></tr>`;
+            if (TEACHER && i === mi && i < all.length - 1) html += `<tr class="fence"><td colspan="4">▲ freigegeben &nbsp;·&nbsp; Freigabe-Grenze &nbsp;·&nbsp; noch nicht dran ▼</td></tr>`;
+          }
+        }
+      }
+      html += `</tbody></table></div></div>`;
+    }
+    $("#vl").innerHTML = html || `<p class="muted">Keine Treffer.</p>`;
+    $("#vl").querySelectorAll("[data-m]").forEach(b => b.onclick = () => {
+      const y = scrollY; S.marker = b.dataset.m; save();
+      const e = byId(S.marker); toast(`Freigegeben bis „${e.en}“ (Unit ${e.unit} · ${secName(e)} · S. ${e.page}). Für die Handys: Daten & Updates → Update-Datei erstellen.`, 6000);
+      renderList(); unitPill(); scrollTo(0, y);
     });
-    $("#vl").innerHTML = html + (lastU !== null ? "</tbody></table></div>" : `<p class="muted">Keine Treffer.</p>`);
-    $("#vl").querySelectorAll("[data-m]").forEach(b => b.onclick = () => { S.marker = b.dataset.m; save(); toast("Lernstand gesetzt: " + byId(b.dataset.m).en); renderList(); unitPill(); });
   };
   $("#q").oninput = draw; draw();
+  el.querySelectorAll("[data-jump]").forEach(a => a.onclick = ev => { ev.preventDefault(); $("#q").value = ""; draw(); document.getElementById(a.dataset.jump)?.scrollIntoView({behavior: "smooth", block: "start"}); });
+  $("#toM").onclick = () => { $("#q").value = ""; draw(); ($(".fence") || $("tr.marker"))?.scrollIntoView({behavior: "smooth", block: "center"}); };
 }
 
 // ===================================================================== Daten & Updates
@@ -658,7 +723,10 @@ function renderData() {
   $("#tab").onclick = () => { try { applyPackage(JSON.parse($("#ta").value)); renderData(); unitPill(); } catch (e) { toast("Der Text ist kein gültiges JSON."); } };
   $("#pk").onclick = () => {
     const v = Math.max(Date.now(), S.pkgVersion + 1);
-    const pkg = {type: "vokabel-update", version: v, created: new Date().toISOString(), marker: S.marker || (pool().slice(-1)[0] || {}).id, settings: {perDay: S.settings.perDay, oldPerDay: S.settings.oldPerDay}, units: S.units};
+    // nur freigegebene Vokabeln verschicken – künftige bleiben auf dem PC
+    const rel = new Set(pool().map(e => e.id));
+    const units = S.units.map(u => ({...u, entries: u.entries.filter(e => rel.has(e.id))})).filter(u => u.entries.length);
+    const pkg = {type: "vokabel-update", version: v, created: new Date().toISOString(), marker: S.marker || (pool().slice(-1)[0] || {}).id, settings: {perDay: S.settings.perDay, oldPerDay: S.settings.oldPerDay}, units};
     S.pkgVersion = v; save();
     const txt = download("vokabel-update.json", pkg);
     $("#pkt").innerHTML = `<p class="muted" style="margin-top:10px">Falls kein Download startet: Text kopieren und auf dem Handy unter „Text einfügen“ übernehmen.</p><button class="b sec" id="cp">Text kopieren</button>`;
