@@ -603,6 +603,13 @@ function renderList() {
   el.innerHTML = `<h2>Vokabeln</h2>
     ${TEACHER ? `<p>Gib frei, was im Unterricht dran war: <b>„bis hier“</b> bei einer Vokabel, <b>„bis Seitenende“</b> bei einer Seite oder <b>„ganzen Abschnitt“</b> bei Theme, Story usw. Abgefragt wird nur bis zur Freigabe-Grenze.</p>`
       : `<p class="muted">Abgefragt werden alle Vokabeln bis zur Freigabe-Grenze. Den Lernstand legt deine Lehrkraft bzw. deine Eltern fest.</p>`}
+    ${TEACHER ? (() => { const tot = all.length, r = mi + 1, nu = units.length;
+      return `<div class="stats">
+        <div class="stat"><b>${r}</b>Vokabeln freigegeben</div>
+        <div class="stat"><b>${tot}</b>im Buch insgesamt (${nu} Unit${nu > 1 ? "s" : ""} eingespielt)</div>
+        <div class="stat"><b>${tot - r}</b>noch nicht freigegeben</div>
+        <div class="stat"><b>${tot ? Math.round(r / tot * 100) : 0} %</b>des Buchs freigegeben</div>
+      </div>`; })() : `<p><b>${mi + 1}</b> Vokabeln sind bisher freigegeben.</p>`}
     <div class="card ov">${units.map(u => { const n = u.secs.reduce((a, s) => a + s.items.length, 0), r = u.secs.reduce((a, s) => a + rel(s), 0);
       return `<div class="ovu"><div class="row" style="justify-content:space-between"><b>Unit ${u.unit}: ${esc(u.title)}</b><span class="muted">${pages(u.secs[0].from, u.secs[u.secs.length - 1].to)} · ${r} von ${n} freigegeben</span></div>
         <div class="bar" style="margin:6px 0 8px"><i style="width:${r / n * 100}%"></i></div><div class="chips">${u.secs.map(chip).join("")}</div></div>`; }).join("")}
