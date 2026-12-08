@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1d5fa8">
-<title>Vokabeltrainer Englisch</title>
+<title>Vokabeltrainer Englisch – Klasse 6</title>
 <meta name="claude:search" content="Vokabeltrainer für Englisch-Schulbuchvokabeln auf PC und Handy. Fragt täglich 10 neue Vokabeln der aktuellen Unit und 10 ältere ab, in beide Richtungen, per Tastatur oder Mikrofon, und erstellt Vokabeltests mit 10 bis 30 Wörtern zum Ausdrucken oder am Bildschirm. Karteikasten- und Lernapp-Stil mit Units, Themes, Story und Focus on language.">
 <style>
 /* VOICE everyday: Lern-App für Schüler, ruhig, klar, ermutigend
@@ -23,6 +23,7 @@ body{background:var(--bg);color:var(--ink);font:16.5px/1.5 Nunito,"Segoe UI",Rob
 header{background:var(--blue);color:#fff;padding:12px max(4vw,14px) 0}
 .top{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;max-width:900px;margin:0 auto}
 h1{font-size:22px;margin:0;font-weight:800;letter-spacing:-.01em}
+h1 .kl{font-size:13px;font-weight:700;opacity:.85;margin-left:6px;white-space:nowrap}
 .unitpill{background:var(--orange);color:#fff;border-radius:99px;padding:3px 12px;font-weight:700;font-size:14px;white-space:nowrap}
 nav{display:flex;gap:4px;max-width:900px;margin:10px auto 0;overflow-x:auto}
 nav button{flex:none;background:transparent;color:#dbe8f7;border:0;border-radius:10px 10px 0 0;padding:10px 16px;font:700 15.5px Nunito,"Segoe UI",sans-serif;min-height:44px;cursor:pointer}
@@ -138,7 +139,7 @@ dialog::backdrop{background:#0007}
 </head>
 <body>
 <header>
-  <div class="top"><h1>Vokabeltrainer Englisch</h1><span class="unitpill" id="unitPill">Unit 1</span></div>
+  <div class="top"><h1>Vokabeltrainer Englisch <small class="kl">Klasse 6</small></h1><span class="unitpill" id="unitPill">Unit 1</span></div>
   <nav role="tablist" aria-label="Bereiche">
     <button role="tab" data-tab="today" aria-selected="true">Vokabeln</button>
     <button role="tab" data-tab="verbs" aria-selected="false">Verben</button>
@@ -167,6 +168,9 @@ const BUILTIN = [];
 const BUILTIN_VERBS = [{"id":"v-be","inf":"be","past":"was / were","pp":"been","de":"sein","pastA":["was","were","was were","was/were"]},{"id":"v-bring","inf":"bring","past":"brought","pp":"brought","de":"bringen, mitbringen"},{"id":"v-buy","inf":"buy","past":"bought","pp":"bought","de":"kaufen"},{"id":"v-come","inf":"come","past":"came","pp":"come","de":"(mit)kommen"},{"id":"v-cost","inf":"cost","past":"cost","pp":"cost","de":"kosten"},{"id":"v-cut","inf":"cut","past":"cut","pp":"cut","de":"schneiden; (Rasen) mähen"},{"id":"v-do","inf":"do","past":"did","pp":"done","de":"machen, tun"},{"id":"v-draw","inf":"draw","past":"drew","pp":"drawn","de":"zeichnen"},{"id":"v-drink","inf":"drink","past":"drank","pp":"drunk","de":"trinken"},{"id":"v-drive","inf":"drive","past":"drove","pp":"driven","de":"fahren (mit dem Auto)"},{"id":"v-eat","inf":"eat","past":"ate","pp":"eaten","de":"essen; fressen"},{"id":"v-fall","inf":"fall","past":"fell","pp":"fallen","de":"fallen; hinfallen"},{"id":"v-feed","inf":"feed","past":"fed","pp":"fed","de":"füttern"},{"id":"v-feel","inf":"feel","past":"felt","pp":"felt","de":"sich fühlen; fühlen"},{"id":"v-find","inf":"find","past":"found","pp":"found","de":"finden"},{"id":"v-get","inf":"get","past":"got","pp":"got","de":"bekommen, kriegen"},{"id":"v-give","inf":"give","past":"gave","pp":"given","de":"geben"},{"id":"v-go","inf":"go","past":"went","pp":"gone","de":"gehen; fahren"},{"id":"v-have","inf":"have","past":"had","pp":"had","de":"haben"},{"id":"v-hear","inf":"hear","past":"heard","pp":"heard","de":"hören"},{"id":"v-keep","inf":"keep","past":"kept","pp":"kept","de":"behalten"},{"id":"v-know","inf":"know","past":"knew","pp":"known","de":"wissen; kennen"},{"id":"v-leave","inf":"leave","past":"left","pp":"left","de":"verlassen; zurücklassen; abfahren"},{"id":"v-lose","inf":"lose","past":"lost","pp":"lost","de":"verlieren"},{"id":"v-make","inf":"make","past":"made","pp":"made","de":"machen, herstellen"},{"id":"v-meet","inf":"meet","past":"met","pp":"met","de":"kennenlernen; (sich) treffen; abholen"},{"id":"v-pay","inf":"pay","past":"paid","pp":"paid","de":"(be)zahlen"},{"id":"v-put","inf":"put","past":"put","pp":"put","de":"stellen, legen, (etwas wohin) tun"},{"id":"v-read","inf":"read","past":"read","pp":"read","de":"lesen"},{"id":"v-ride","inf":"ride","past":"rode","pp":"ridden","de":"reiten; (Rad) fahren"},{"id":"v-ring","inf":"ring","past":"rang","pp":"rung","de":"läuten, klingeln"},{"id":"v-run","inf":"run","past":"ran","pp":"run","de":"rennen"},{"id":"v-say","inf":"say","past":"said","pp":"said","de":"sagen"},{"id":"v-see","inf":"see","past":"saw","pp":"seen","de":"sehen"},{"id":"v-send","inf":"send","past":"sent","pp":"sent","de":"schicken, senden (an)"},{"id":"v-sing","inf":"sing","past":"sang","pp":"sung","de":"singen"},{"id":"v-sink","inf":"sink","past":"sank","pp":"sunk","de":"sinken"},{"id":"v-sit","inf":"sit","past":"sat","pp":"sat","de":"sitzen; sich (hin)setzen"},{"id":"v-sleep","inf":"sleep","past":"slept","pp":"slept","de":"schlafen"},{"id":"v-speak","inf":"speak","past":"spoke","pp":"spoken","de":"sprechen (mit)"},{"id":"v-stand","inf":"stand","past":"stood","pp":"stood","de":"aufstehen"},{"id":"v-swim","inf":"swim","past":"swam","pp":"swum","de":"schwimmen"},{"id":"v-take","inf":"take","past":"took","pp":"taken","de":"(mit)nehmen; bringen"},{"id":"v-tell","inf":"tell","past":"told","pp":"told","de":"erzählen, sagen"},{"id":"v-think","inf":"think","past":"thought","pp":"thought","de":"denken, meinen, glauben"},{"id":"v-understand","inf":"understand","past":"understood","pp":"understood","de":"verstehen"},{"id":"v-wear","inf":"wear","past":"wore","pp":"worn","de":"tragen, anhaben (Kleidung)"},{"id":"v-win","inf":"win","past":"won","pp":"won","de":"gewinnen"},{"id":"v-write","inf":"write","past":"wrote","pp":"written","de":"schreiben"}];
 
 const KEY = "vokabeltrainer-englisch-v1";
+const KLASSE = +"6";
+const START_NONE = "alle" === "keine";   // Klasse 5: anfangs ist nichts freigegeben, das macht die Lehrkraft selbst
+const NONE = "-";                             // Freigabe-Grenze „noch nichts freigegeben“
 const SECTION_COLORS = {"Theme 1": "#f39200", "Theme 2": "#f39200", "Story": "#f39200", "Focus on language": "#2a8fd6", "Skills training": "#169c8e"};
 const NEW_DAYS = 14;                    // „neu“ = in den letzten 14 Tagen freigegeben
 const LAPSE = [2, 4, 7, 7, 7];          // ältere Fehler: morgen, dann nach 2, 4 Tagen, danach wöchentlich (3×), dann normal
@@ -205,6 +209,7 @@ function entries() {
 }
 function pool() {
   const all = entries();
+  if (S.marker === NONE || (!S.marker && START_NONE)) return [];
   const i = S.marker ? all.findIndex(e => e.id === S.marker) : -1;
   return i < 0 ? all : all.slice(0, i + 1);
 }
@@ -825,7 +830,7 @@ function outline() {
 const pages = (a, b) => a === b ? `S. ${a}` : `S. ${a}–${b}`;
 function renderList() {
   const el = $("#tab-list"), o = outline(), all = o.all;
-  const mi = S.marker ? all.findIndex(e => e.id === S.marker) : all.length - 1;
+  const mi = pool().length - 1;
   // Schüler sehen nur freigegebene Vokabeln
   const units = TEACHER ? o.units : o.units.map(u => ({...u, secs: u.secs.map(s => ({...s, pages: s.pages.map(p => ({...p, items: p.items.filter(x => x.i <= mi)})).filter(p => p.items.length)}))
     .filter(s => s.pages.length).map(s => ({...s, items: s.pages.flatMap(p => p.items), from: s.pages[0].page, to: s.pages[s.pages.length - 1].page}))})).filter(u => u.secs.length);
@@ -902,6 +907,7 @@ function applyUnits(list) {
 }
 function applyPackage(d, silent) {
   if (d && d.type === "vokabel-update") {
+    if (d.klasse && +d.klasse !== KLASSE) { if (!silent) toast(`Diese Update-Datei ist für Klasse ${d.klasse}, diese App ist für Klasse ${KLASSE}.`); return false; }
     if (silent && d.version <= S.pkgVersion) return false;
     const n = applyUnits(d.units || []);
     if (d.marker) S.marker = d.marker;
@@ -976,9 +982,9 @@ function renderData() {
     // nur freigegebene Vokabeln verschicken – künftige bleiben auf dem PC
     const rel = new Set(pool().map(e => e.id));
     const units = S.units.map(u => ({...u, entries: u.entries.filter(e => rel.has(e.id))})).filter(u => u.entries.length);
-    const pkg = {type: "vokabel-update", version: v, created: new Date().toISOString(), marker: S.marker || (pool().slice(-1)[0] || {}).id, settings: {perDay: S.settings.perDay, oldPerDay: S.settings.oldPerDay, verbStart: S.settings.verbStart, verbsPerDay: S.settings.verbsPerDay, verbMax: S.settings.verbMax}, units, verbs: S.verbs};
+    const pkg = {type: "vokabel-update", klasse: KLASSE, version: v, created: new Date().toISOString(), marker: S.marker || (pool().slice(-1)[0] || {}).id, settings: {perDay: S.settings.perDay, oldPerDay: S.settings.oldPerDay, verbStart: S.settings.verbStart, verbsPerDay: S.settings.verbsPerDay, verbMax: S.settings.verbMax}, units, verbs: S.verbs};
     S.pkgVersion = v; save();
-    const txt = download("vokabel-update.json", pkg);
+    const txt = download(`vokabel-update-klasse${KLASSE}.json`, pkg);
     $("#pkt").innerHTML = `<p class="muted" style="margin-top:10px">Falls kein Download startet: Text kopieren und auf dem Handy unter „Text einfügen“ übernehmen.</p><button class="b sec" id="cp">Text kopieren</button>`;
     $("#cp").onclick = async () => { try { await navigator.clipboard.writeText(txt); toast("Kopiert."); } catch (e) { toast("Kopieren nicht möglich."); } };
   };
@@ -1148,9 +1154,10 @@ if (ONLINE) {
 }
 
 // ===================================================================== Start
+if (!S.marker && START_NONE) S.marker = NONE;
+if (!S.marker && pool().length) S.marker = pool().slice(-1)[0].id;
 trackRelease();
 if (!TEACHER) { $('nav [data-tab="data"]').textContent = "Hilfe & Daten"; $('nav [data-tab="reports"]').remove(); }
-if (!S.marker && pool().length) S.marker = pool().slice(-1)[0].id;
 save();
 window.__vt = {check, variants, norm, buildPlan, makeVocabTest, makeVerbTest, viewOf, pool, entries, card, vcard, applyPackage, today, addDays, buildReport, reportSummary, renderReports, schedule, vschedule, checkVerb, targets, state: () => S}; // für Tests
 show("today");
