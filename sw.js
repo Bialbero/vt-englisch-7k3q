@@ -1,5 +1,5 @@
 // Offline-Unterstützung: App aus dem Zwischenspeicher, Update-Datei immer frisch aus dem Netz
-const CACHE = "vokabeltrainer-1796733542";
+const CACHE = "vokabeltrainer-1796734197";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
