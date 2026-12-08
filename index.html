@@ -114,6 +114,7 @@ dialog::backdrop{background:#0007}
     <button role="tab" data-tab="today" aria-selected="true">Heute</button>
     <button role="tab" data-tab="test" aria-selected="false">Vokabeltest</button>
     <button role="tab" data-tab="list" aria-selected="false">Vokabeln</button>
+    <button role="tab" data-tab="reports" aria-selected="false">Berichte</button>
     <button role="tab" data-tab="data" aria-selected="false">Daten &amp; Updates</button>
   </nav>
 </header>
@@ -122,6 +123,7 @@ dialog::backdrop{background:#0007}
 <section id="tab-today"></section>
 <section id="tab-test" hidden></section>
 <section id="tab-list" hidden></section>
+<section id="tab-reports" hidden></section>
 <section id="tab-data" hidden></section>
 </main>
 <div id="printArea"></div>
@@ -139,7 +141,7 @@ const INTERVALS = [2, 4, 7, 14, 30];   // Tage bis zur nächsten Wiederholung je
 
 let mem = null;
 function store(v) { try { if (v === undefined) return localStorage.getItem(KEY); localStorage.setItem(KEY, v); } catch (e) { if (v === undefined) return mem; mem = v; } }
-function fresh() { return { units: [], marker: null, cards: {}, days: {}, tests: [], tstat: {}, pkgVersion: 0, settings: { perDay: 20, oldPerDay: 10, updateUrl: "", v: 2 } }; }
+function fresh() { return { units: [], marker: null, cards: {}, days: {}, tests: [], tstat: {}, pkgVersion: 0, settings: { perDay: 20, oldPerDay: 10, updateUrl: "", v: 2 }, profile: { name: "" }, reports: {} }; }
 let S;
 try { S = Object.assign(fresh(), JSON.parse(store() || "null") || {}); } catch (e) { S = fresh(); }
 if (!S.units.length) S.units = JSON.parse(JSON.stringify(BUILTIN));
@@ -336,7 +338,7 @@ function show(t) {
   TAB = t;
   document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === t));
   document.querySelectorAll("main section").forEach(s => s.hidden = s.id !== "tab-" + t);
-  ({today: renderToday, test: renderTest, list: renderList, data: renderData})[t]();
+  ({today: renderToday, test: renderTest, list: renderList, data: renderData, reports: renderReports})[t]();
   unitPill();
 }
 
@@ -351,8 +353,9 @@ function renderToday() {
   if (inSession && P.queue.length) return renderQuiz(P);
   inSession = false;
   const fin = total && done === total && !P.queue.length;
+  if (!TEACHER && !S.profile.name) return askName(el);
   el.innerHTML = `
-    <h2>${fin ? "Geschafft für heute!" : "Deine Vokabeln für heute"}</h2>
+    <h2>${fin ? "Geschafft für heute!" : "Deine Vokabeln für heute"}${!TEACHER ? `<span class="muted" style="font-size:15px;font-weight:600"> · ${esc(S.profile.name)}</span>` : ""}</h2>
     <p class="muted">${deDate(P.date)}</p>
     <div class="stats">
       <div class="stat"><b>${nCur}</b>aus Unit ${curUnit()}</div>
@@ -363,11 +366,12 @@ function renderToday() {
     <div class="bar"><i style="width:${total ? done / total * 100 : 0}%"></i></div>
     ${!total ? `<div class="card"><p>Heute steht nichts an. Lege unter <b>Vokabeln</b> fest, bis zu welcher Vokabel ihr im Unterricht seid.</p></div>` :
       fin ? `<div class="card"><p>Super! ${firstBad ? `<b>${firstBad}</b> Vokabel${firstBad > 1 ? "n kommen" : " kommt"} morgen noch einmal dran.` : "Alles beim ersten Versuch richtig."}</p>
-             <div class="row"><button class="b sec" id="extra">Freiwillig weiterüben</button></div></div>` :
+             <div class="row">${!TEACHER ? `<button class="b" id="rep">Bericht senden</button>` : ""}<button class="b sec" id="extra">Freiwillig weiterüben</button></div></div>` :
       `<div class="row"><button class="b" id="start">${done ? "Weiter üben" : "Los geht's"}</button></div>
        <p class="muted" style="margin-top:10px">Falsche Vokabeln kommen so lange wieder, bis sie sitzen. Antworten kannst du tippen oder ins Mikrofon sprechen.</p>`}
     <h3>Dein Stand in Unit ${curUnit()}</h3>${progressTable()}`;
   const s = $("#start"); if (s) s.onclick = () => { inSession = true; renderToday(); };
+  const rp = $("#rep"); if (rp) rp.onclick = sendReport;
   const x = $("#extra"); if (x) x.onclick = () => { // freie Zusatzrunde aus der aktuellen Unit, zählt nicht für den Plan
     const cur = pool().filter(e => e.unit === curUnit()).sort(() => Math.random() - .5).slice(0, 10);
     P.items.push(...cur.map(e => ({id: e.id + "#x" + Date.now(), real: e.id, grp: "extra", dir: Math.random() < .5 ? "e2d" : "d2e"})));
@@ -679,17 +683,108 @@ function renderDataStudent() {
       <div class="row"><button class="b sec" id="mt">${MIC} Test starten und „hello“ sagen</button></div>
       <table style="margin-top:10px"><tbody id="diag"></tbody></table>
     </div>
+    <div class="card" style="margin-top:14px"><h3 style="margin-top:0">Lernbericht</h3>
+      <p class="muted">Schickt deinen Lernstand per WhatsApp oder E-Mail an deine Lehrkraft bzw. deine Eltern.</p>
+      <div class="row"><input type="text" id="pn" class="grow" value="${esc(S.profile.name)}" aria-label="Dein Name" placeholder="Dein Name"><button class="b" id="rep">Bericht senden</button></div>
+    </div>
     <div class="card" style="margin-top:14px"><h3 style="margin-top:0">Lernfortschritt sichern</h3>
       <p class="muted">Vor einem Handywechsel sichern und auf dem neuen Handy wieder einspielen.</p>
       <div class="row"><button class="b sec" id="bk">Sicherung erstellen</button><label class="b sec">Sicherung einspielen<input type="file" id="fi" accept=".json,application/json" hidden></label></div><div id="bkt"></div>
     </div>`;
   diag();
   $("#up").onclick = () => checkUpdate(true);
+  $("#rep").onclick = () => { const n = $("#pn").value.trim(); if (n) { S.profile.name = n; save(); } sendReport(); };
   $("#mt").onclick = () => listen("en", $("#mt"), alts => { toast("Erkannt: „" + alts[0] + "“ – das Mikrofon funktioniert."); diag(alts[0]); });
   $("#fi").onchange = () => readFile($("#fi"), d => { applyPackage(d); renderDataStudent(); unitPill(); });
   $("#bk").onclick = () => { const txt = download(`vokabeltrainer-sicherung-${today()}.json`, {type: "fortschritt", state: S});
     $("#bkt").innerHTML = `<button class="b sec" id="cp2" style="margin-top:10px">Text kopieren</button>`;
     $("#cp2").onclick = async () => { try { await navigator.clipboard.writeText(txt); toast("Kopiert."); } catch (e) { toast("Kopieren nicht möglich."); } }; };
+}
+// ===================================================================== Lernbericht (Schüler → PC)
+function askName(el) {
+  el.innerHTML = `<h2>Willkommen!</h2><div class="card"><p>Wie heißt du? Der Name erscheint in deinem Lernbericht.</p>
+    <form class="row" id="nf"><input type="text" id="nm" class="grow" placeholder="Vorname" autocomplete="given-name" aria-label="Vorname"><button class="b">Los geht's</button></form></div>`;
+  $("#nf").onsubmit = ev => { ev.preventDefault(); const n = $("#nm").value.trim(); if (!n) return; S.profile.name = n; save(); renderToday(); };
+  $("#nm").focus();
+}
+function dayStats() {
+  return Object.keys(S.days).sort().map(d => { const P = S.days[d], b = P.items.filter(i => i.grp !== "extra");
+    return {d, plan: b.length, done: b.filter(i => P.done.includes(i.id)).length, ok: Object.values(P.first).filter(Boolean).length, bad: Object.values(P.first).filter(v => !v).length}; });
+}
+function streakOf(days, ref) {   // Tage in Folge mit Training (heute oder gestern endend)
+  const set = new Set(days.filter(x => x.done > 0).map(x => x.d));
+  let d = set.has(ref) ? ref : addDays(ref, -1), n = 0;
+  while (set.has(d)) { n++; d = addDays(d, -1); }
+  return n;
+}
+function buildReport() {
+  const ids = pool().map(e => e.id), cards = {};
+  for (const id of ids) { const c = S.cards[id]; if (c && c.seen) cards[id] = [c.box, c.right, c.wrong, c.ovr || 0, c.last]; }
+  return {type: "lernbericht", v: 1, name: S.profile.name || "ohne Namen", created: new Date().toISOString(), today: today(),
+    marker: S.marker, perDay: S.settings.perDay, days: dayStats().slice(-60), cards,
+    tests: S.tests.filter(t => t.result).slice(-20).map(t => ({no: t.no, d: t.date, u: t.unit, n: t.items.length, ok: t.result.ok}))};
+}
+function reportSummary(r) {
+  const c = Object.values(r.cards), sure = c.filter(x => x[0] >= 3).length, wrong = c.filter(x => x[0] === 0).length;
+  const total = r.marker ? entries().findIndex(e => e.id === r.marker) + 1 : entries().length;
+  return {sure, wrong, learning: c.length - sure - wrong, fresh: Math.max(total - c.length, 0), total, streak: streakOf(r.days, r.today),
+    last: (r.days.filter(x => x.done > 0).slice(-1)[0] || {}).d, week: r.days.filter(x => x.done > 0 && x.d > addDays(r.today, -7)).length,
+    ovr: c.reduce((s, x) => s + x[3], 0), tests: r.tests};
+}
+async function sendReport() {
+  if (!S.profile.name) { toast("Bitte zuerst deinen Namen eintragen."); return; }
+  const r = buildReport(), s = reportSummary(r);
+  const text = `Lernbericht ${r.name} (${deDate(r.today)}): ${s.sure} von ${s.total} Vokabeln sicher, ${s.learning} im Lernen, ${s.wrong} falsch. ${s.streak} Tag(e) in Folge geübt.`;
+  const json = JSON.stringify(r);
+  const name = `lernbericht-${r.name.replace(/[^\wäöüÄÖÜß-]+/g, "_")}-${r.today}.json`;
+  try {
+    const file = new File([json], name, {type: "application/json"});
+    if (navigator.canShare && navigator.canShare({files: [file]})) { await navigator.share({files: [file], title: "Lernbericht", text}); toast("Bericht geteilt."); return; }
+  } catch (e) { if (e && e.name === "AbortError") return; }
+  download(name, r);
+  toast("Bericht gespeichert. Bitte die Datei per WhatsApp oder E-Mail schicken.", 7000);
+}
+function renderReports() {
+  const el = $("#tab-reports"), list = Object.values(S.reports).sort((a, b) => a.name.localeCompare(b.name));
+  el.innerHTML = `<h2>Lernberichte</h2>
+    <p>Die Schüler schicken ihren Bericht aus der App (Heute → „Bericht senden“ oder Hilfe &amp; Daten). Hier die Dateien einlesen, auch mehrere auf einmal. Pro Name wird der neueste Bericht angezeigt.</p>
+    <div class="row"><label class="b">Berichte einlesen<input type="file" id="rf" accept=".json,application/json" multiple hidden></label></div>
+    ${!list.length ? `<p class="muted" style="margin-top:14px">Noch keine Berichte eingelesen.</p>` : `
+    <div class="card" style="margin-top:14px;padding:6px 12px"><div class="scroll"><table class="stack"><thead><tr><th>Name</th><th>Bericht vom</th><th>zuletzt geübt</th><th class="r">Tage in Folge</th><th class="r">letzte 7 Tage</th><th class="r">sicher</th><th class="r">im Lernen</th><th class="r">falsch</th><th class="r">Tests</th><th></th></tr></thead><tbody>
+    ${list.map(r => { const s = reportSummary(r), tAvg = s.tests.length ? Math.round(s.tests.reduce((a, t) => a + t.ok / t.n, 0) / s.tests.length * 100) + " %" : "–";
+      return `<tr><td data-l="Name"><b>${esc(r.name)}</b></td><td data-l="Bericht vom">${deDate(r.today)}</td><td data-l="zuletzt geübt">${s.last ? deDate(s.last) : "–"}</td><td data-l="Tage in Folge" class="r">${s.streak}</td><td data-l="letzte 7 Tage" class="r">${s.week}</td>
+        <td data-l="sicher" class="r">${s.sure}/${s.total}</td><td data-l="im Lernen" class="r">${s.learning}</td><td data-l="falsch" class="r">${s.wrong}</td><td data-l="Tests" class="r">${tAvg}</td><td><button class="mini" data-r="${esc(r.name)}">Details</button></td></tr>`; }).join("")}
+    </tbody></table></div></div><div id="rd"></div>`}`;
+  $("#rf").onchange = async () => {
+    let n = 0;
+    for (const f of $("#rf").files) { try { const r = JSON.parse(await f.text()); if (r.type === "lernbericht" && r.name) { const old = S.reports[r.name]; if (!old || old.created <= r.created) S.reports[r.name] = r; n++; } } catch (e) {} }
+    save(); toast(n ? `${n} Bericht(e) eingelesen.` : "Keine Lernberichte gefunden."); renderReports();
+  };
+  el.querySelectorAll("[data-r]").forEach(b => b.onclick = () => reportDetail(S.reports[b.dataset.r]));
+}
+function reportDetail(r) {
+  const s = reportSummary(r), all = entries(), upto = s.total ? all.slice(0, s.total) : all;
+  const secs = [...new Set(upto.map(e => e.unit + "|" + e.section))];
+  const bar = (a, b) => `<div class="bar" style="margin:4px 0"><i style="width:${b ? a / b * 100 : 0}%"></i></div>`;
+  const hard = Object.entries(r.cards).filter(([, c]) => c[2] > 0).sort((a, b) => b[1][2] - a[1][2] || a[1][0] - b[1][0]).slice(0, 10);
+  const days = []; for (let i = 13; i >= 0; i--) { const d = addDays(r.today, -i), x = r.days.find(y => y.d === d); days.push({d, x}); }
+  $("#rd").innerHTML = `<div class="card" style="margin-top:14px">
+    <div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(r.name)} – Bericht vom ${deDate(r.today)}</h3><button class="mini" id="rdel">Bericht entfernen</button></div>
+    <h3>Letzte 14 Tage</h3>
+    <div style="display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px">${days.map(({d, x}) => `<div title="${deDate(d)}" style="text-align:center;font-size:12px"><div style="height:28px;border-radius:6px;background:${!x || !x.done ? "var(--line)" : x.done >= x.plan ? "var(--ok)" : "var(--orange)"}"></div>${d.slice(8)}</div>`).join("")}</div>
+    <p class="muted">grün = Tagesziel geschafft · orange = angefangen · grau = nicht geübt</p>
+    <h3>Stand je Abschnitt</h3>
+    ${secs.map(k => { const [u, sec] = k.split("|"), es = upto.filter(e => e.unit === +u && e.section === sec), ok = es.filter(e => (r.cards[e.id] || [0])[0] >= 3).length;
+      return `<div class="row" style="justify-content:space-between"><span>Unit ${u} · ${esc(secName({section: sec}))}</span><span class="muted">${ok} von ${es.length} sicher</span></div>${bar(ok, es.length)}`; }).join("")}
+    <h3>Schwierigste Vokabeln</h3>
+    ${hard.length ? `<table><thead><tr><th>Englisch</th><th>Deutsch</th><th class="r">falsch</th><th class="r">richtig</th></tr></thead><tbody>${hard.map(([id, c]) => { const e = byId(id) || {en: id, de: ""};
+      return `<tr><td>${esc(e.en)}</td><td>${esc(e.de)}</td><td class="r">${c[2]}</td><td class="r">${c[1]}</td></tr>`; }).join("")}</tbody></table>` : `<p class="muted">Bisher keine Fehler.</p>`}
+    <h3>Tests</h3>
+    ${s.tests.length ? `<table><thead><tr><th>Datum</th><th>Unit</th><th class="r">Ergebnis</th></tr></thead><tbody>${s.tests.slice().reverse().map(t => `<tr><td>${deDate(t.d)}</td><td>${t.u}</td><td class="r">${t.ok}/${t.n}</td></tr>`).join("")}</tbody></table>` : `<p class="muted">Noch keine Tests am Bildschirm gemacht.</p>`}
+    <p class="muted" style="margin-top:10px">„Ich hatte recht“ benutzt: ${s.ovr}× · Tagesmenge: ${r.perDay}</p>
+  </div>`;
+  $("#rdel").onclick = async () => { if (await ask(`Bericht von ${r.name} entfernen?`)) { delete S.reports[r.name]; save(); renderReports(); } };
+  $("#rd").scrollIntoView({behavior: "smooth"});
 }
 async function diag(heard) {
   const ua = navigator.userAgent;
@@ -724,10 +819,10 @@ if (ONLINE) {
 }
 
 // ===================================================================== Start
-if (!TEACHER) $('nav [data-tab="data"]').textContent = "Hilfe & Daten";
+if (!TEACHER) { $('nav [data-tab="data"]').textContent = "Hilfe & Daten"; $('nav [data-tab="reports"]').remove(); }
 if (!S.marker && pool().length) S.marker = pool().slice(-1)[0].id;
 save();
-window.__vt = {check, variants, norm, buildPlan, makeTest, pool, entries, card, applyPackage, today, addDays, state: () => S}; // für Tests
+window.__vt = {check, variants, norm, buildPlan, makeTest, pool, entries, card, applyPackage, today, addDays, buildReport, reportSummary, renderReports, state: () => S}; // für Tests
 show("today");
 checkUpdate(false);
 }
