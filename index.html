@@ -112,6 +112,8 @@ tr.later td{opacity:.45}
 .testitem.ok input{border-color:var(--ok);background:var(--okbg)}
 .testitem.bad input{border-color:var(--bad);background:var(--badbg)}
 .testitem .corr{grid-column:2/4;font-size:14.5px;color:var(--bad)}
+.testitem.v .vrow{display:flex;gap:6px;flex-wrap:wrap}.testitem.v .vrow input{flex:1 1 7em}
+.testitem.ok .vrow input{border-color:var(--ok);background:var(--okbg)}.testitem.bad .vrow input{border-color:var(--bad);background:var(--badbg)}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#16202c;color:#fff;padding:12px 18px;border-radius:12px;box-shadow:0 6px 24px #0005;z-index:50;max-width:92vw;font-weight:600}
 dialog{border:0;border-radius:16px;padding:20px;max-width:440px;width:92vw;background:var(--card);color:var(--ink)}
 dialog::backdrop{background:#0007}
@@ -163,6 +165,7 @@ dialog::backdrop{background:#0007}
 // ===================================================================== Daten
 const BUILTIN = [];
 const BUILTIN_VERBS = [{"id":"v-be","inf":"be","past":"was / were","pp":"been","de":"sein","pastA":["was","were","was were","was/were"]},{"id":"v-bring","inf":"bring","past":"brought","pp":"brought","de":"bringen, mitbringen"},{"id":"v-buy","inf":"buy","past":"bought","pp":"bought","de":"kaufen"},{"id":"v-come","inf":"come","past":"came","pp":"come","de":"(mit)kommen"},{"id":"v-cost","inf":"cost","past":"cost","pp":"cost","de":"kosten"},{"id":"v-cut","inf":"cut","past":"cut","pp":"cut","de":"schneiden; (Rasen) mähen"},{"id":"v-do","inf":"do","past":"did","pp":"done","de":"machen, tun"},{"id":"v-draw","inf":"draw","past":"drew","pp":"drawn","de":"zeichnen"},{"id":"v-drink","inf":"drink","past":"drank","pp":"drunk","de":"trinken"},{"id":"v-drive","inf":"drive","past":"drove","pp":"driven","de":"fahren (mit dem Auto)"},{"id":"v-eat","inf":"eat","past":"ate","pp":"eaten","de":"essen; fressen"},{"id":"v-fall","inf":"fall","past":"fell","pp":"fallen","de":"fallen; hinfallen"},{"id":"v-feed","inf":"feed","past":"fed","pp":"fed","de":"füttern"},{"id":"v-feel","inf":"feel","past":"felt","pp":"felt","de":"sich fühlen; fühlen"},{"id":"v-find","inf":"find","past":"found","pp":"found","de":"finden"},{"id":"v-get","inf":"get","past":"got","pp":"got","de":"bekommen, kriegen"},{"id":"v-give","inf":"give","past":"gave","pp":"given","de":"geben"},{"id":"v-go","inf":"go","past":"went","pp":"gone","de":"gehen; fahren"},{"id":"v-have","inf":"have","past":"had","pp":"had","de":"haben"},{"id":"v-hear","inf":"hear","past":"heard","pp":"heard","de":"hören"},{"id":"v-keep","inf":"keep","past":"kept","pp":"kept","de":"behalten"},{"id":"v-know","inf":"know","past":"knew","pp":"known","de":"wissen; kennen"},{"id":"v-leave","inf":"leave","past":"left","pp":"left","de":"verlassen; zurücklassen; abfahren"},{"id":"v-lose","inf":"lose","past":"lost","pp":"lost","de":"verlieren"},{"id":"v-make","inf":"make","past":"made","pp":"made","de":"machen, herstellen"},{"id":"v-meet","inf":"meet","past":"met","pp":"met","de":"kennenlernen; (sich) treffen; abholen"},{"id":"v-pay","inf":"pay","past":"paid","pp":"paid","de":"(be)zahlen"},{"id":"v-put","inf":"put","past":"put","pp":"put","de":"stellen, legen, (etwas wohin) tun"},{"id":"v-read","inf":"read","past":"read","pp":"read","de":"lesen"},{"id":"v-ride","inf":"ride","past":"rode","pp":"ridden","de":"reiten; (Rad) fahren"},{"id":"v-ring","inf":"ring","past":"rang","pp":"rung","de":"läuten, klingeln"},{"id":"v-run","inf":"run","past":"ran","pp":"run","de":"rennen"},{"id":"v-say","inf":"say","past":"said","pp":"said","de":"sagen"},{"id":"v-see","inf":"see","past":"saw","pp":"seen","de":"sehen"},{"id":"v-send","inf":"send","past":"sent","pp":"sent","de":"schicken, senden (an)"},{"id":"v-sing","inf":"sing","past":"sang","pp":"sung","de":"singen"},{"id":"v-sink","inf":"sink","past":"sank","pp":"sunk","de":"sinken"},{"id":"v-sit","inf":"sit","past":"sat","pp":"sat","de":"sitzen; sich (hin)setzen"},{"id":"v-sleep","inf":"sleep","past":"slept","pp":"slept","de":"schlafen"},{"id":"v-speak","inf":"speak","past":"spoke","pp":"spoken","de":"sprechen (mit)"},{"id":"v-stand","inf":"stand","past":"stood","pp":"stood","de":"aufstehen"},{"id":"v-swim","inf":"swim","past":"swam","pp":"swum","de":"schwimmen"},{"id":"v-take","inf":"take","past":"took","pp":"taken","de":"(mit)nehmen; bringen"},{"id":"v-tell","inf":"tell","past":"told","pp":"told","de":"erzählen, sagen"},{"id":"v-think","inf":"think","past":"thought","pp":"thought","de":"denken, meinen, glauben"},{"id":"v-understand","inf":"understand","past":"understood","pp":"understood","de":"verstehen"},{"id":"v-wear","inf":"wear","past":"wore","pp":"worn","de":"tragen, anhaben (Kleidung)"},{"id":"v-win","inf":"win","past":"won","pp":"won","de":"gewinnen"},{"id":"v-write","inf":"write","past":"wrote","pp":"written","de":"schreiben"}];
+
 const KEY = "vokabeltrainer-englisch-v1";
 const SECTION_COLORS = {"Theme 1": "#f39200", "Theme 2": "#f39200", "Story": "#f39200", "Focus on language": "#2a8fd6", "Skills training": "#169c8e"};
 const NEW_DAYS = 14;                    // „neu“ = in den letzten 14 Tagen freigegeben
@@ -636,76 +639,138 @@ function weightedPick(list, n, w) {
   }
   return out;
 }
-function makeTest(unit, n) {
-  const list = pool().filter(e => e.unit === unit);
-  n = Math.min(n, list.length);
+// Testvarianten: 10 und 15 = nur aktuelle Unit; 20/25/30 = 15 aktuelle + 5/10/15 abgesetzte ältere Vokabeln
+const tstat = id => S.tstat[id] || (S.tstat[id] = {count: 0, last: -9, wrong: 0});
+function pickForTest(list, n, exclude) {
+  const free = list.filter(e => !exclude.has(e.id));
+  const src = free.length >= n ? free : list;      // reicht der Rest nicht, dürfen sich Gruppen überschneiden
   const lastIdx = S.tests.length - 1;
-  const pick = weightedPick(list, n, e => {
-    const t = S.tstat[e.id] || {count: 0, last: -9, wrong: 0};
-    return 1 / (1 + t.count) ** 1.5 * (t.last >= lastIdx - 1 && lastIdx >= 0 ? 0.25 : 1) * (1 + 0.6 * t.wrong);
-  }).sort(() => Math.random() - .5);
-  const want = Math.floor(n / 2);   // Hälfte Deutsch → Englisch
+  return weightedPick(src, Math.min(n, src.length), e => {
+    const t = S.tstat[e.id] || {count: 0, last: -9, wrong: 0}, c = S.cards[e.id] || {};
+    return 1 / (1 + t.count) ** 1.5 * (t.last >= lastIdx - 1 && lastIdx >= 0 ? 0.25 : 1) * (1 + 0.6 * t.wrong) * (1 + 0.4 * (c.wrong || 0));
+  });
+}
+// je zur Hälfte Deutsch → Englisch / Englisch → Deutsch, abwechselnd wie im Muster (Deutsch zuerst)
+function withDirs(pick, firstD2E = true) {
   const pref = e => (S.tstat[e.id] || {}).lastDir;
   const order = [...pick.filter(e => pref(e) === "e2d"), ...pick.filter(e => !pref(e)), ...pick.filter(e => pref(e) === "d2e")];
-  const d2e = new Set(order.slice(0, want).map(e => e.id));
-  const items = pick.map(e => ({id: e.id, dir: d2e.has(e.id) ? "d2e" : "e2d"}));
-  items.sort((a, b) => a.dir.localeCompare(b.dir) === 0 ? 0 : a.dir === "e2d" ? -1 : 1);
-  const t = {no: S.tests.length + 1, date: today(), unit, n, items, result: null};
-  S.tests.push(t);
-  for (const it of items) { const s = S.tstat[it.id] || (S.tstat[it.id] = {count: 0, last: -9, wrong: 0}); s.count++; s.last = S.tests.length - 1; s.lastDir = it.dir; }
-  save();
-  return t;
+  const nD = firstD2E ? Math.ceil(pick.length / 2) : Math.floor(pick.length / 2), d2e = order.slice(0, nD), e2d = order.slice(nD);
+  const out = [];
+  for (let i = 0; i < pick.length; i++) { const wantD = (i % 2 === 0) === firstD2E; const src = wantD ? (d2e.length ? d2e : e2d) : (e2d.length ? e2d : d2e); const e = src.shift(); out.push({id: e.id, dir: d2e.includes(e) || src === d2e ? "d2e" : "e2d"}); }
+  return out;
 }
+function makeVocabTest(unit, n, group, exclude = new Set()) {
+  const curN = Math.min(n, 15), oldN = n - curN;
+  const cur = pool().filter(e => e.unit === unit), old = pool().filter(e => e.unit < unit);
+  let A = pickForTest(cur, curN, exclude);
+  const B = oldN ? pickForTest(old, oldN, exclude) : [];
+  if (B.length < oldN) A = A.concat(pickForTest(cur.filter(e => !A.includes(e)), oldN - B.length, exclude));   // zu wenig ältere: mit aktueller Unit auffüllen
+  const items = [...withDirs(A), ...withDirs(B, A.length % 2 === 0).map(x => ({...x, old: true}))];
+  return registerTest({kind: "vocab", unit, n: items.length, items, group});
+}
+function makeVerbTest(group, exclude = new Set()) {
+  const free = S.verbs.filter(v => !exclude.has("verb:" + v.id)), src = free.length >= 10 ? free : S.verbs;
+  const vs = weightedPick(src, Math.min(10, src.length), v => { const c = vcard(v.id), t = S.tstat["verb:" + v.id] || {count: 0}; return (1 + c.wrong) / (1 + c.streak) / (1 + t.count) ** 1.5; });
+  const items = vs.map((v, i) => ({verb: v.id, mode: i % 2 ? "i2" : "d3"}));
+  return registerTest({kind: "verbs", unit: curUnit(), n: items.length, items, group});
+}
+function registerTest(t) {
+  t.no = S.tests.length + 1; t.date = today(); t.result = null;
+  S.tests.push(t);
+  for (const it of t.items) { const s = tstat(it.verb ? "verb:" + it.verb : it.id); s.count++; s.last = S.tests.length - 1; if (it.dir) s.lastDir = it.dir; }
+  save(); return t;
+}
+const testIds = t => new Set(t.items.map(it => it.verb ? "verb:" + it.verb : it.id));
 function renderTest() {
   const el = $("#tab-test");
   const units = [...new Set(pool().map(e => e.unit))].sort((a, b) => b - a);
   if (TEST && TEST.mode === "solve") return renderSolve();
+  const phone = isPhone() || !TEACHER;
   el.innerHTML = `
     <h2>Vokabeltest</h2>
     <div class="card">
       <div class="row">
-        <label class="grow">Unit<br><select id="tu">${units.map(u => `<option value="${u}">Unit ${u}${(S.units.find(x => x.unit === u) || {}).title ? ": " + esc(S.units.find(x => x.unit === u).title) : ""}</option>`).join("")}</select></label>
-        <label class="grow">Anzahl Vokabeln<br><select id="tn">${[10, 15, 20, 25, 30].map(n => `<option>${n}</option>`).join("")}</select></label>
+        <label class="grow">Art<br><select id="tk"><option value="vocab">Vokabeltest</option><option value="verbs">Unregelmäßige Verben (10)</option></select></label>
+        <label class="grow" id="tuL">Unit<br><select id="tu">${units.map(u => `<option value="${u}">Unit ${u}${(S.units.find(x => x.unit === u) || {}).title ? ": " + esc(S.units.find(x => x.unit === u).title) : ""}</option>`).join("")}</select></label>
+        <label class="grow" id="tnL">Anzahl<br><select id="tn">${[[10, "10 – aktuelle Unit"], [15, "15 – aktuelle Unit"], [20, "20 – 15 aktuelle + 5 ältere"], [25, "25 – 15 aktuelle + 10 ältere"], [30, "30 – 15 aktuelle + 15 ältere"]].map(([n, l]) => `<option value="${n}">${l}</option>`).join("")}</select></label>
+        ${phone ? "" : `<label class="grow" id="t2L">Pro Blatt<br><select id="t2"><option value="ab">zwei Tests: Gruppe A und B</option><option value="same">zweimal derselbe Test</option><option value="one">ein Test</option></select></label>`}
       </div>
-      <p class="muted" style="margin-top:10px">Je zur Hälfte Englisch → Deutsch und Deutsch → Englisch. Vokabeln aus früheren Tests kommen seltener, falsch beantwortete häufiger.</p>
+      <p class="muted" style="margin-top:10px" id="tinfo"></p>
       <div class="row"><button class="b" id="mk">Test erstellen</button></div>
     </div>
     <div id="tout"></div>
     <h3>Bisherige Tests</h3>${testHistory()}`;
+  const info = () => {
+    const k = $("#tk").value, n = +$("#tn").value, two = k === "verbs" || n <= 15;
+    $("#tuL").hidden = $("#tnL").hidden = k === "verbs";
+    if ($("#t2L")) $("#t2L").hidden = !two;
+    $("#tinfo").textContent = k === "verbs"
+      ? "10 Verben: abwechselnd Deutsch → alle drei Formen und Infinitiv → simple past und past participle. Word: zwei Tests übereinander auf einem Blatt (A4 hoch) zum Durchschneiden, mit Lösung."
+      : n <= 15 ? `${n} Vokabeln aus der gewählten Unit, je zur Hälfte Deutsch → Englisch und Englisch → Deutsch. Word: zwei Tests nebeneinander auf einem Blatt (A4 quer) zum Durchschneiden, mit Lösung.`
+      : `15 Vokabeln der gewählten Unit und ${n - 15} ältere Vokabeln, im Test rechts abgesetzt als „Wiederholung“. Word: ein Test pro Blatt (A4 quer), mit Lösung. Vokabeln aus früheren Tests kommen seltener, oft falsche häufiger.`;
+  };
+  $("#tk").onchange = $("#tn").onchange = info; info();
   $("#mk").onclick = () => {
-    const t = makeTest(+$("#tu").value, +$("#tn").value);
-    TEST = {t, mode: "view"}; showTest();
+    const k = $("#tk").value, n = +$("#tn").value, mode = $("#t2") ? $("#t2").value : "one";
+    const two = (k === "verbs" || n <= 15) && mode === "ab";
+    const first = k === "verbs" ? makeVerbTest(two ? "A" : "") : makeVocabTest(+$("#tu").value, n, two ? "A" : "");
+    const ts = [first];
+    if (two) ts.push(k === "verbs" ? makeVerbTest("B", testIds(first)) : makeVocabTest(+$("#tu").value, n, "B", testIds(first)));
+    TEST = {ts, same: (k === "verbs" || n <= 15) && mode === "same", mode: "view"}; showTest();
   };
   if (TEST) showTest();
 }
 function showTest() {
-  const t = TEST.t;
-  $("#tout").innerHTML = `<div class="card" style="margin-top:14px">
-    <h3 style="margin-top:0">Test Nr. ${t.no} · Unit ${t.unit} · ${t.items.length} Vokabeln</h3>
-    <ol>${t.items.map(it => { const e = byId(it.id); return `<li>${esc(promptOf(e, it.dir))} <span class="muted">(${it.dir === "e2d" ? "E → D" : "D → E"})</span></li>`; }).join("")}</ol>
-    <div class="row">${isPhone() ? "" : `<button class="b sec" id="pr">Drucken (mit Lösungsblatt)</button>`}<button class="b" id="sv">Am Bildschirm lösen</button></div></div>`;
-  const pr = $("#pr"); if (pr) pr.onclick = () => printTest(t);
-  $("#sv").onclick = () => { TEST.mode = "solve"; renderTest(); };
+  const ts = TEST.ts;
+  $("#tout").innerHTML = ts.map((t, k) => `<div class="card" style="margin-top:14px">
+    <h3 style="margin-top:0">Test Nr. ${t.no}${t.group ? " · Gruppe " + t.group : ""} · ${t.kind === "verbs" ? "Unregelmäßige Verben" : "Unit " + t.unit} · ${t.items.length} ${t.kind === "verbs" ? "Verben" : "Vokabeln"}</h3>
+    <ol>${t.items.map((it, i) => {
+      if (it.verb) { const v = verbById(it.verb); return `<li>${it.mode === "d3" ? esc(v.de) + ' <span class="muted">(alle drei Formen)</span>' : "(to) " + esc(v.inf) + ' <span class="muted">(simple past, past participle)</span>'}</li>`; }
+      const e = byId(it.id);
+      return `${it.old && !t.items[i - 1]?.old ? '</ol><p class="sec-h" style="color:var(--orange)">Wiederholung – frühere Units</p><ol start="' + (i + 1) + '">' : ""}<li>${esc(promptOf(e, it.dir === "d2e" ? "d2e" : "e2d"))} <span class="muted">(${it.dir === "e2d" ? "E → D" : "D → E"})</span></li>`; }).join("")}</ol>
+    <div class="row">${k === 0 && TEACHER && window.docx ? `<button class="b" id="wd">Word-Dokument (Test + Lösung)</button>` : ""}<button class="b sec" data-sv="${k}">Am Bildschirm lösen</button></div></div>`).join("");
+  const wd = $("#wd"); if (wd) wd.onclick = () => wordExport(TEST.same ? [ts[0], ts[0]] : ts);
+  document.querySelectorAll("[data-sv]").forEach(b => b.onclick = () => { TEST.mode = "solve"; TEST.k = +b.dataset.sv; renderTest(); });
 }
-function printTest(t) {
-  const u = S.units.find(x => x.unit === t.unit) || {};
-  const part = (dir, sol) => {
-    const its = t.items.map((it, i) => ({...it, i: i + 1})).filter(it => it.dir === dir);
-    if (!its.length) return "";
-    return `<h2>${dir === "e2d" ? "Englisch → Deutsch" : "Deutsch → Englisch"}</h2><table>${its.map(it => { const e = byId(it.id);
-      return `<tr><td style="width:8mm">${it.i}.</td><td class="l">${esc(promptOf(e, dir))}</td><td>${sol ? esc(solutionOf(e, dir)) : ""}</td></tr>`; }).join("")}</table>`;
-  };
-  const head = sol => `<h1>Vokabeltest Englisch – Unit ${t.unit}${u.title ? ": " + esc(u.title) : ""}${sol ? " – Lösung" : ""}</h1>
-    <div class="meta"><span>Name:</span><span>Datum: ${sol ? deDate(t.date) : ""}</span><span>Punkte: &nbsp;&nbsp;&nbsp; / ${t.items.length}</span></div>`;
-  $("#printArea").innerHTML = `<div class="pg">${head(false)}${part("e2d", false)}${part("d2e", false)}</div><div class="pg">${head(true)}${part("e2d", true)}${part("d2e", true)}</div>`;
-  try { window.print(); } catch (e) { toast("Drucken ist hier nicht möglich."); }
+// ---------------------------------------------------------------- Word-Export (nur PC-Version)
+function viewOf(t, noGroup) {
+  const u = S.units.find(x => x.unit === t.unit) || {}, [y, m, d] = t.date.split("-"), date = `${d}.${m}.${y.slice(2)}`;
+  const grp = t.group && !noGroup ? "Gruppe " + t.group : "";
+  if (t.kind === "verbs") return {title: "Unregelmäßige Verben", sub: grp, date, points: t.items.length,
+    verbs: t.items.map(it => { const v = verbById(it.verb); return {de: v.de, inf: v.inf, past: v.past, pp: v.pp, given: it.mode === "d3" ? "de" : "inf"}; })};
+  const row = it => { const e = byId(it.id); return {de: e.de, en: e.en, given: it.dir === "d2e" ? "de" : "en"}; };
+  let cur = t.items.filter(i => !i.old).map(row), old = t.items.filter(i => i.old).map(row), oldPlain = false;
+  const oldUnits = [...new Set(t.items.filter(i => i.old).map(i => byId(i.id).unit))].sort((a, b) => a - b);
+  let oldLabel = "Wiederholung · Unit " + oldUnits.join(", ");
+  if (!old.length && cur.length > 15) { old = cur.slice(15); cur = cur.slice(0, 15); oldLabel = `Unit ${t.unit} (Fortsetzung)`; oldPlain = true; }
+  return {title: "Englisch-Vokabeln", sub: `Unit ${t.unit}${u.title ? " – " + u.title : ""}${grp ? " · " + grp : ""}`, date, points: t.items.length, unit: t.unit, cur, old, oldLabel, oldPlain};
+}
+async function wordExport(ts) {
+  if (!window.docx || !window.VTWord) { toast("Word-Export gibt es nur in der PC-Version."); return; }
+  const same = ts.length === 2 && ts[0] === ts[1], t = ts[0];
+  const views = ts.map(x => viewOf(x, same));
+  const layout = t.kind === "verbs" ? "halfP" : t.items.length <= 15 ? "halfL" : "wide";
+  const pages = layout === "wide" ? [{layout, tests: [views[0]]}, {layout, tests: [views[0]], solution: true}]
+    : [{layout, tests: views}, {layout, tests: same ? [views[0]] : views, solution: true}];
+  const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  try {
+    const blob = await docx.Packer.toBlob(VTWord.build(docx, pages, {huf: b64(window.VT_ICONS.huf), klee: b64(window.VT_ICONS.klee)}));
+    const name = `${t.kind === "verbs" ? "Verbtest" : `Vokabeltest_Unit${t.unit}_${t.items.length}`}_${t.date}.docx`;
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove();
+    toast(`Word-Dokument gespeichert: ${name} – Seite 1 Test, Seite 2 Lösung.`, 7000);
+  } catch (e) { toast("Word-Dokument konnte nicht erstellt werden: " + e.message, 8000); }
 }
 function renderSolve() {
-  const t = TEST.t, el = $("#tab-test");
-  el.innerHTML = `<h2>Test Nr. ${t.no} · Unit ${t.unit}</h2>
-    <p class="muted">Trage die Übersetzungen ein und klicke dann auf „Auswerten“.</p>
-    <div class="card">${t.items.map((it, i) => { const e = byId(it.id);
-      return `<div class="testitem" id="ti${i}"><span class="n">${i + 1}.</span><span><span class="muted" style="font-size:13px">${it.dir === "e2d" ? "E → D" : "D → E"}</span><br><b lang="${it.dir === "e2d" ? "en" : "de"}">${esc(promptOf(e, it.dir))}</b></span>
+  const t = TEST.ts[TEST.k || 0], el = $("#tab-test");
+  const isV = t.kind === "verbs";
+  el.innerHTML = `<h2>Test Nr. ${t.no}${t.group ? " · Gruppe " + t.group : ""} · ${isV ? "Unregelmäßige Verben" : "Unit " + t.unit}</h2>
+    <p class="muted">Trage die Lösungen ein und klicke dann auf „Auswerten“.</p>
+    <div class="card">${t.items.map((it, i) => {
+      if (isV) { const v = verbById(it.verb), fields = it.mode === "d3" ? ["inf", "past", "pp"] : ["past", "pp"];
+        return `<div class="testitem v" id="ti${i}"><span class="n">${i + 1}.</span><span><b>${it.mode === "d3" ? esc(v.de) : "(to) " + esc(v.inf)}</b>${it.mode === "d3" ? "" : `<br><span class="muted" style="font-size:13px">${esc(v.de)}</span>`}</span>
+          <span class="vrow">${fields.map(f => `<input type="text" id="ta${i}-${f}" placeholder="${VERB_LABEL[f]}" autocomplete="off" autocapitalize="off" spellcheck="false" lang="en" aria-label="${VERB_LABEL[f]} ${i + 1}">`).join("")}</span></div>`; }
+      const e = byId(it.id);
+      return `${it.old && !t.items[i - 1]?.old ? '<p class="sec-h" style="color:var(--orange)">Wiederholung – frühere Units</p>' : ""}<div class="testitem" id="ti${i}"><span class="n">${i + 1}.</span><span><span class="muted" style="font-size:13px">${it.dir === "e2d" ? "E → D" : "D → E"}</span><br><b lang="${it.dir === "e2d" ? "en" : "de"}">${esc(promptOf(e, it.dir))}</b></span>
         <input type="text" id="ta${i}" autocomplete="off" autocapitalize="off" spellcheck="false" lang="${it.dir === "e2d" ? "de" : "en"}" aria-label="Antwort ${i + 1}"></div>`; }).join("")}
       <div id="tres"></div>
       <div class="row" style="margin-top:14px"><button class="b" id="ev">Auswerten</button><button class="b sec" id="bk">Zurück</button></div></div>`;
@@ -713,25 +778,32 @@ function renderSolve() {
   $("#ev").onclick = () => {
     let ok = 0; const wrong = [];
     t.items.forEach((it, i) => {
-      const e = byId(it.id), r = check(e, it.dir, $("#ta" + i).value), row = $("#ti" + i);
-      row.classList.remove("ok", "bad"); row.querySelector(".corr")?.remove();
-      row.classList.add(r.ok ? "ok" : "bad"); $("#ta" + i).readOnly = true;
-      if (r.ok) ok++; else { wrong.push(it.id); row.insertAdjacentHTML("beforeend", `<div class="corr">Richtig: ${esc(solutionOf(e, it.dir))}</div>`); }
+      const row = $("#ti" + i); row.classList.remove("ok", "bad"); row.querySelector(".corr")?.remove();
+      let good, sol;
+      if (isV) { const v = verbById(it.verb), fields = it.mode === "d3" ? ["inf", "past", "pp"] : ["past", "pp"];
+        const vals = Object.fromEntries(fields.map(f => [f, $(`#ta${i}-${f}`).value])); const r = checkVerb(v, it.mode, vals);
+        good = r.ok; sol = `${v.inf} – ${v.past} – ${v.pp}`; fields.forEach(f => $(`#ta${i}-${f}`).readOnly = true);
+      } else { const e = byId(it.id), r = check(e, it.dir, $("#ta" + i).value); good = r.ok; sol = solutionOf(e, it.dir); $("#ta" + i).readOnly = true; }
+      row.classList.add(good ? "ok" : "bad");
+      if (good) ok++; else { wrong.push(it); row.insertAdjacentHTML("beforeend", `<div class="corr">Richtig: ${esc(sol)}</div>`); }
     });
-    if (!t.result) { // falsche Testvokabeln kommen morgen im Training wieder
+    if (!t.result) { // falsche Testvokabeln/-verben kommen morgen im Training wieder
       t.result = {ok, of: t.items.length};
-      for (const id of wrong) { const c = card(id); c.seen = true; c.box = 0; c.due = addDays(today(), 1); (S.tstat[id] = S.tstat[id] || {count: 0, last: -9, wrong: 0}).wrong++; }
+      for (const it of wrong) {
+        if (it.verb) { const c = vcard(it.verb); c.wrong++; c.streak = 0; c.due = addDays(today(), 1); tstat("verb:" + it.verb).wrong++; }
+        else { const c = card(it.id); c.seen = true; c.box = 0; c.due = addDays(today(), 1); tstat(it.id).wrong++; }
+      }
       save();
     }
     const pct = Math.round(ok / t.items.length * 100);
-    $("#tres").innerHTML = `<div class="fb ${pct >= 50 ? "ok" : "bad"}" style="max-width:none"><b class="t">${ok} von ${t.items.length} richtig (${pct} %)</b>${wrong.length ? "Die falschen Vokabeln kommen morgen im täglichen Training noch einmal dran." : "Perfekt – alles richtig!"}</div>`;
+    $("#tres").innerHTML = `<div class="fb ${pct >= 50 ? "ok" : "bad"}" style="max-width:none"><b class="t">${ok} von ${t.items.length} richtig (${pct} %)</b>${wrong.length ? "Die falschen kommen morgen im täglichen Training noch einmal dran." : "Perfekt – alles richtig!"}</div>`;
     $("#ev").disabled = true;
   };
 }
 function testHistory() {
   if (!S.tests.length) return `<p class="muted">Noch keine Tests erstellt.</p>`;
-  return `<div class="card" style="padding:6px 14px"><table><thead><tr><th>Nr.</th><th>Datum</th><th>Unit</th><th class="r">Vokabeln</th><th class="r">Ergebnis</th></tr></thead><tbody>${[...S.tests].reverse().slice(0, 15).map(t =>
-    `<tr><td>${t.no}</td><td>${deDate(t.date)}</td><td>${t.unit}</td><td class="r">${t.items.length}</td><td class="r">${t.result ? `${t.result.ok}/${t.result.of}` : "–"}</td></tr>`).join("")}</tbody></table></div>`;
+  return `<div class="card" style="padding:6px 14px"><table><thead><tr><th>Nr.</th><th>Datum</th><th>Art</th><th class="r">Anzahl</th><th class="r">Ergebnis</th></tr></thead><tbody>${[...S.tests].reverse().slice(0, 15).map(t =>
+    `<tr><td>${t.no}${t.group ? " " + t.group : ""}</td><td>${deDate(t.date)}</td><td>${t.kind === "verbs" ? "Verben" : "Unit " + t.unit}</td><td class="r">${t.items.length}</td><td class="r">${t.result ? `${t.result.ok}/${t.result.of}` : "–"}</td></tr>`).join("")}</tbody></table></div>`;
 }
 
 // ===================================================================== Vokabelliste + Lernstand
@@ -1080,7 +1152,7 @@ trackRelease();
 if (!TEACHER) { $('nav [data-tab="data"]').textContent = "Hilfe & Daten"; $('nav [data-tab="reports"]').remove(); }
 if (!S.marker && pool().length) S.marker = pool().slice(-1)[0].id;
 save();
-window.__vt = {check, variants, norm, buildPlan, makeTest, pool, entries, card, vcard, applyPackage, today, addDays, buildReport, reportSummary, renderReports, schedule, vschedule, checkVerb, targets, state: () => S}; // für Tests
+window.__vt = {check, variants, norm, buildPlan, makeVocabTest, makeVerbTest, viewOf, pool, entries, card, vcard, applyPackage, today, addDays, buildReport, reportSummary, renderReports, schedule, vschedule, checkVerb, targets, state: () => S}; // für Tests
 show("today");
 checkUpdate(false);
 }
