@@ -1,6 +1,6 @@
 {
-  "name": "Vokabeltrainer Englisch Klasse 6",
-  "short_name": "Vokabeln 6",
+  "name": "Vokabeltrainer Englisch",
+  "short_name": "Vokabeln",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
