@@ -1,15 +1,24 @@
 {
  "type": "vokabel-update",
+ "v": 2,
+ "jahrgang": 2025,
+ "klasse": 6,
  "version": 1796728357000,
- "marker": "u01-071",
+ "created": null,
+ "markers": {
+  "6": "k6-u01-071"
+ },
+ "verbMarkers": {
+  "6": "v-meet"
+ },
  "units": [
   {
-   "unit": 1,
+   "unit": 601,
+   "grade": 6,
    "title": "Together again",
-   "source": "Schulbuch S. 164–167",
    "entries": [
     {
-     "id": "u01-001",
+     "id": "k6-u01-001",
      "section": "Unit 1",
      "page": 8,
      "en": "at the seaside",
@@ -17,7 +26,7 @@
      "ex": "Holidays at the seaside are great!"
     },
     {
-     "id": "u01-002",
+     "id": "k6-u01-002",
      "section": "Unit 1",
      "page": 8,
      "en": "sunny",
@@ -25,21 +34,21 @@
      "ex": "It's sunny."
     },
     {
-     "id": "u01-003",
+     "id": "k6-u01-003",
      "section": "Unit 1",
      "page": 8,
      "en": "Spain",
      "de": "Spanien"
     },
     {
-     "id": "u01-004",
+     "id": "k6-u01-004",
      "section": "Unit 1",
      "page": 8,
      "en": "stadium",
      "de": "Stadion"
     },
     {
-     "id": "u01-005",
+     "id": "k6-u01-005",
      "section": "Unit 1",
      "page": 8,
      "en": "sentence",
@@ -47,14 +56,14 @@
      "ex": "\"At night\" is a phrase, but \"I sleep at night.\" is a sentence."
     },
     {
-     "id": "u01-006",
+     "id": "k6-u01-006",
      "section": "Unit 1",
      "page": 8,
      "en": "mountain",
      "de": "Berg"
     },
     {
-     "id": "u01-007",
+     "id": "k6-u01-007",
      "section": "Unit 1",
      "page": 8,
      "en": "Turkey",
@@ -62,28 +71,28 @@
      "ex": "She's from Turkey. = Sie ist aus der Türkei."
     },
     {
-     "id": "u01-008",
+     "id": "k6-u01-008",
      "section": "Unit 1",
      "page": 8,
      "en": "Munich",
      "de": "München"
     },
     {
-     "id": "u01-009",
+     "id": "k6-u01-009",
      "section": "Unit 1",
      "page": 8,
      "en": "weather",
      "de": "Wetter"
     },
     {
-     "id": "u01-010",
+     "id": "k6-u01-010",
      "section": "Unit 1",
      "page": 8,
      "en": "fantastic",
      "de": "fantastisch"
     },
     {
-     "id": "u01-011",
+     "id": "k6-u01-011",
      "section": "Unit 1",
      "page": 8,
      "en": "rainy",
@@ -91,14 +100,14 @@
      "ex": "It's rainy."
     },
     {
-     "id": "u01-012",
+     "id": "k6-u01-012",
      "section": "Unit 1",
      "page": 8,
      "en": "last week",
      "de": "vorige/letzte Woche"
     },
     {
-     "id": "u01-013",
+     "id": "k6-u01-013",
      "section": "Theme 1",
      "page": 10,
      "en": "Nice to be together again.",
@@ -110,7 +119,7 @@
      ]
     },
     {
-     "id": "u01-014",
+     "id": "k6-u01-014",
      "section": "Theme 1",
      "page": 10,
      "en": "Give me five!",
@@ -118,7 +127,7 @@
      "deHint": "Aufforderung, gegen die erhobene Hand des Gegenübers zu klatschen"
     },
     {
-     "id": "u01-015",
+     "id": "k6-u01-015",
      "section": "Theme 1",
      "page": 10,
      "en": "guys (pl)",
@@ -126,14 +135,14 @@
      "deHint": "als Anrede verwendet"
     },
     {
-     "id": "u01-016",
+     "id": "k6-u01-016",
      "section": "Theme 1",
      "page": 10,
      "en": "yeah (infml)",
      "de": "ja"
     },
     {
-     "id": "u01-017",
+     "id": "k6-u01-017",
      "section": "Theme 1",
      "page": 10,
      "en": "the US (= the United States)",
@@ -145,7 +154,7 @@
      ]
     },
     {
-     "id": "u01-018",
+     "id": "k6-u01-018",
      "section": "Theme 1",
      "page": 10,
      "en": "(to) read: I read",
@@ -157,14 +166,14 @@
      ]
     },
     {
-     "id": "u01-019",
+     "id": "k6-u01-019",
      "section": "Theme 1",
      "page": 11,
      "en": "factory",
      "de": "Fabrik"
     },
     {
-     "id": "u01-020",
+     "id": "k6-u01-020",
      "section": "Theme 1",
      "page": 11,
      "en": "easy",
@@ -172,7 +181,7 @@
      "ex": "This exercise isn't hard. It's really easy."
     },
     {
-     "id": "u01-021",
+     "id": "k6-u01-021",
      "section": "Theme 1",
      "page": 11,
      "en": "strict",
@@ -180,7 +189,7 @@
      "ex": "Our maths teacher is very nice and not too strict."
     },
     {
-     "id": "u01-022",
+     "id": "k6-u01-022",
      "section": "Theme 1",
      "page": 11,
      "en": "alone",
@@ -188,14 +197,14 @@
      "ex": "Are you alone in the house? Is your family not at home?"
     },
     {
-     "id": "u01-023",
+     "id": "k6-u01-023",
      "section": "Theme 1",
      "page": 11,
      "en": "at lunchtime",
      "de": "mittags, zur Mittagszeit"
     },
     {
-     "id": "u01-024",
+     "id": "k6-u01-024",
      "section": "Theme 2",
      "page": 12,
      "en": "(to) join",
@@ -203,7 +212,7 @@
      "ex": "This year I'd like to join the science club."
     },
     {
-     "id": "u01-025",
+     "id": "k6-u01-025",
      "section": "Theme 2",
      "page": 12,
      "en": "I'd like to (= I would like to) join",
@@ -221,7 +230,7 @@
      ]
     },
     {
-     "id": "u01-026",
+     "id": "k6-u01-026",
      "section": "Theme 2",
      "page": 12,
      "en": "interesting",
@@ -229,7 +238,7 @@
      "ex": "This book is great. It's very interesting."
     },
     {
-     "id": "u01-027",
+     "id": "k6-u01-027",
      "section": "Theme 2",
      "page": 12,
      "en": "also",
@@ -237,28 +246,28 @@
      "ex": "I like coffee and I like tea too. = I like coffee and I also like tea."
     },
     {
-     "id": "u01-028",
+     "id": "k6-u01-028",
      "section": "Theme 2",
      "page": 12,
      "en": "adventure",
      "de": "Abenteuer"
     },
     {
-     "id": "u01-029",
+     "id": "k6-u01-029",
      "section": "Theme 2",
      "page": 12,
      "en": "sports hall",
      "de": "Sporthalle"
     },
     {
-     "id": "u01-030",
+     "id": "k6-u01-030",
      "section": "Theme 2",
      "page": 12,
      "en": "(to) act",
      "de": "Theater spielen; schauspielern"
     },
     {
-     "id": "u01-031",
+     "id": "k6-u01-031",
      "section": "Theme 2",
      "page": 12,
      "en": "(to) learn",
@@ -266,7 +275,7 @@
      "ex": "Bands are cool. I'd like to learn to play the guitar!"
     },
     {
-     "id": "u01-032",
+     "id": "k6-u01-032",
      "section": "Theme 2",
      "page": 13,
      "en": "Which club?",
@@ -274,7 +283,7 @@
      "ex": "Which club would you like to join?"
     },
     {
-     "id": "u01-033",
+     "id": "k6-u01-033",
      "section": "Theme 2",
      "page": 13,
      "en": "dream",
@@ -282,7 +291,7 @@
      "ex": "your dream holiday = dein Traum-Urlaub"
     },
     {
-     "id": "u01-034",
+     "id": "k6-u01-034",
      "section": "Theme 2",
      "page": 13,
      "en": "more",
@@ -290,14 +299,14 @@
      "ex": "Can we go now? – No, I need some more time, please."
     },
     {
-     "id": "u01-035",
+     "id": "k6-u01-035",
      "section": "Theme 2",
      "page": 13,
      "en": "table tennis",
      "de": "Tischtennis"
     },
     {
-     "id": "u01-036",
+     "id": "k6-u01-036",
      "section": "Theme 2",
      "page": 13,
      "en": "(to) put in, simple past: put",
@@ -305,7 +314,7 @@
      "ex": "Look at the text and put in the right words, please."
     },
     {
-     "id": "u01-037",
+     "id": "k6-u01-037",
      "section": "Story",
      "page": 14,
      "en": "sad",
@@ -313,14 +322,14 @@
      "ex": "happy ◄► sad"
     },
     {
-     "id": "u01-038",
+     "id": "k6-u01-038",
      "section": "Story",
      "page": 14,
      "en": "into the classroom",
      "de": "ins Klassenzimmer (hinein)"
     },
     {
-     "id": "u01-039",
+     "id": "k6-u01-039",
      "section": "Story",
      "page": 14,
      "en": "(to) sit: he sat",
@@ -330,7 +339,7 @@
      ]
     },
     {
-     "id": "u01-040",
+     "id": "k6-u01-040",
      "section": "Story",
      "page": 14,
      "en": "(to) feel: she felt sad",
@@ -340,7 +349,7 @@
      ]
     },
     {
-     "id": "u01-041",
+     "id": "k6-u01-041",
      "section": "Story",
      "page": 14,
      "en": "lonely",
@@ -348,7 +357,7 @@
      "ex": "lonely = einsam – alone = allein"
     },
     {
-     "id": "u01-042",
+     "id": "k6-u01-042",
      "section": "Story",
      "page": 14,
      "en": "(to) wait (for)",
@@ -356,7 +365,7 @@
      "ex": "She waited for Luca, but he didn't come."
     },
     {
-     "id": "u01-043",
+     "id": "k6-u01-043",
      "section": "Story",
      "page": 14,
      "en": "(to) think of/about, simple past: thought",
@@ -364,7 +373,7 @@
      "ex": "I feel happy when I think about my holiday in Spain."
     },
     {
-     "id": "u01-044",
+     "id": "k6-u01-044",
      "section": "Story",
      "page": 14,
      "en": "the next day",
@@ -372,7 +381,7 @@
      "ex": "last week – this week – next week"
     },
     {
-     "id": "u01-045",
+     "id": "k6-u01-045",
      "section": "Story",
      "page": 14,
      "en": "(to) look",
@@ -380,14 +389,14 @@
      "ex": "1. schauen: Look, there's Mia! 2. aussehen: She looks very sad."
     },
     {
-     "id": "u01-046",
+     "id": "k6-u01-046",
      "section": "Story",
      "page": 14,
      "en": "eye",
      "de": "Auge"
     },
     {
-     "id": "u01-047",
+     "id": "k6-u01-047",
      "section": "Story",
      "page": 14,
      "en": "(to) be/feel sorry for sb.",
@@ -395,7 +404,7 @@
      "ex": "Tom has lots of problems. I really feel sorry for him."
     },
     {
-     "id": "u01-048",
+     "id": "k6-u01-048",
      "section": "Story",
      "page": 15,
      "en": "(to) cry",
@@ -403,7 +412,7 @@
      "ex": "The baby cried a lot. – He's crying."
     },
     {
-     "id": "u01-049",
+     "id": "k6-u01-049",
      "section": "Story",
      "page": 15,
      "en": "(to) die",
@@ -411,7 +420,7 @@
      "ex": "She died last year."
     },
     {
-     "id": "u01-050",
+     "id": "k6-u01-050",
      "section": "Story",
      "page": 15,
      "en": "that's why",
@@ -419,14 +428,14 @@
      "ex": "Ellie was alone. That's why she felt lonely."
     },
     {
-     "id": "u01-051",
+     "id": "k6-u01-051",
      "section": "Story",
      "page": 15,
      "en": "(to) understand, simple past: understood",
      "de": "verstehen"
     },
     {
-     "id": "u01-052",
+     "id": "k6-u01-052",
      "section": "Story",
      "page": 15,
      "en": "just like Berry",
@@ -434,7 +443,7 @@
      "ex": "You look just like your father."
     },
     {
-     "id": "u01-053",
+     "id": "k6-u01-053",
      "section": "Story",
      "page": 15,
      "en": "better",
@@ -442,7 +451,7 @@
      "ex": "good – better – best"
     },
     {
-     "id": "u01-054",
+     "id": "k6-u01-054",
      "section": "Focus on language",
      "page": 16,
      "en": "aunt",
@@ -450,7 +459,7 @@
      "ex": "Your mother's or father's sister is your aunt."
     },
     {
-     "id": "u01-055",
+     "id": "k6-u01-055",
      "section": "Focus on language",
      "page": 16,
      "en": "(to) meet sb.",
@@ -458,21 +467,21 @@
      "ex": "I'll meet you at the airport. = Ich hole dich vom Flughafen ab."
     },
     {
-     "id": "u01-056",
+     "id": "k6-u01-056",
      "section": "Focus on language",
      "page": 16,
      "en": "diner (AE)",
      "de": "Imbissstube, Lokal"
     },
     {
-     "id": "u01-057",
+     "id": "k6-u01-057",
      "section": "Focus on language",
      "page": 16,
      "en": "veggie (= vegetarian)",
      "de": "vegetarisch; Vegetarier/in"
     },
     {
-     "id": "u01-058",
+     "id": "k6-u01-058",
      "section": "Focus on language",
      "page": 17,
      "en": "(to) make friends, simple past: made",
@@ -480,7 +489,7 @@
      "ex": "I made a new friend. (= Ich fand einen neuen Freund/eine neue Freundin.)"
     },
     {
-     "id": "u01-059",
+     "id": "k6-u01-059",
      "section": "Focus on language",
      "page": 17,
      "en": "perhaps",
@@ -488,7 +497,7 @@
      "ex": "I'm not sure, but perhaps I can help you."
     },
     {
-     "id": "u01-060",
+     "id": "k6-u01-060",
      "section": "Focus on language",
      "page": 18,
      "en": "jealous (of)",
@@ -496,7 +505,7 @@
      "ex": "She is jealous of her baby brother because she thinks her parents love him more."
     },
     {
-     "id": "u01-061",
+     "id": "k6-u01-061",
      "section": "Focus on language",
      "page": 18,
      "en": "at first",
@@ -504,7 +513,7 @@
      "ex": "At first I didn't really like Jill, but now she's my best friend."
     },
     {
-     "id": "u01-062",
+     "id": "k6-u01-062",
      "section": "Focus on language",
      "page": 19,
      "en": "smile; (to) smile",
@@ -512,28 +521,28 @@
      "ex": "(to) smile at sb. = jn. anlächeln"
     },
     {
-     "id": "u01-063",
+     "id": "k6-u01-063",
      "section": "Focus on language",
      "page": 19,
      "en": "player",
      "de": "Spieler/in"
     },
     {
-     "id": "u01-064",
+     "id": "k6-u01-064",
      "section": "Focus on language",
      "page": 21,
      "en": "(to) win, simple past: won",
      "de": "gewinnen"
     },
     {
-     "id": "u01-065",
+     "id": "k6-u01-065",
      "section": "Focus on language",
      "page": 22,
      "en": "rule",
      "de": "Regel, Vorschrift"
     },
     {
-     "id": "u01-066",
+     "id": "k6-u01-066",
      "section": "Focus on language",
      "page": 22,
      "en": "(to) wear, simple past: wore",
@@ -542,7 +551,7 @@
      "ex": "At some British schools students must wear a uniform."
     },
     {
-     "id": "u01-067",
+     "id": "k6-u01-067",
      "section": "Focus on language",
      "page": 22,
      "en": "mustn't do",
@@ -554,14 +563,14 @@
      ]
     },
     {
-     "id": "u01-068",
+     "id": "k6-u01-068",
      "section": "Focus on language",
      "page": 22,
      "en": "skirt",
      "de": "Rock"
     },
     {
-     "id": "u01-069",
+     "id": "k6-u01-069",
      "section": "Focus on language",
      "page": 22,
      "en": "etc.",
@@ -574,14 +583,14 @@
      ]
     },
     {
-     "id": "u01-070",
+     "id": "k6-u01-070",
      "section": "Focus on language",
      "page": 23,
      "en": "Oh dear!",
      "de": "Oje!"
     },
     {
-     "id": "u01-071",
+     "id": "k6-u01-071",
      "section": "Focus on language",
      "page": 23,
      "en": "surprised",
