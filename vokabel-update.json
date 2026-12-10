@@ -3,10 +3,10 @@
  "v": 2,
  "jahrgang": 2025,
  "klasse": 6,
- "version": 1796915568521,
- "created": "2026-12-10T15:12:48.521Z",
+ "version": 1796916875963,
+ "created": "2026-12-10T15:34:35.964Z",
  "markers": {
-  "6": "k6-u01-071"
+  "6": "k6-u01-053"
  },
  "verbMarkers": {
   "6": "v-meet"
@@ -456,155 +456,18 @@
      "en": "better",
      "de": "besser",
      "ex": "good – better – best"
-    },
-    {
-     "id": "k6-u01-054",
-     "section": "Focus on language",
-     "page": 16,
-     "en": "aunt",
-     "de": "Tante",
-     "ex": "Your mother's or father's sister is your aunt."
-    },
-    {
-     "id": "k6-u01-055",
-     "section": "Focus on language",
-     "page": 16,
-     "en": "(to) meet sb.",
-     "de": "jn. abholen",
-     "ex": "I'll meet you at the airport. = Ich hole dich vom Flughafen ab."
-    },
-    {
-     "id": "k6-u01-056",
-     "section": "Focus on language",
-     "page": 16,
-     "en": "diner (AE)",
-     "de": "Imbissstube, Lokal"
-    },
-    {
-     "id": "k6-u01-057",
-     "section": "Focus on language",
-     "page": 16,
-     "en": "veggie (= vegetarian)",
-     "de": "vegetarisch; Vegetarier/in"
-    },
-    {
-     "id": "k6-u01-058",
-     "section": "Focus on language",
-     "page": 17,
-     "en": "(to) make friends, simple past: made",
-     "de": "Freunde finden",
-     "ex": "I made a new friend. (= Ich fand einen neuen Freund/eine neue Freundin.)"
-    },
-    {
-     "id": "k6-u01-059",
-     "section": "Focus on language",
-     "page": 17,
-     "en": "perhaps",
-     "de": "vielleicht",
-     "ex": "I'm not sure, but perhaps I can help you."
-    },
-    {
-     "id": "k6-u01-060",
-     "section": "Focus on language",
-     "page": 18,
-     "en": "jealous (of)",
-     "de": "eifersüchtig (auf); neidisch (auf)",
-     "ex": "She is jealous of her baby brother because she thinks her parents love him more."
-    },
-    {
-     "id": "k6-u01-061",
-     "section": "Focus on language",
-     "page": 18,
-     "en": "at first",
-     "de": "zuerst, am Anfang",
-     "ex": "At first I didn't really like Jill, but now she's my best friend."
-    },
-    {
-     "id": "k6-u01-062",
-     "section": "Focus on language",
-     "page": 19,
-     "en": "smile; (to) smile",
-     "de": "lächeln; (das) Lächeln",
-     "ex": "(to) smile at sb. = jn. anlächeln"
-    },
-    {
-     "id": "k6-u01-063",
-     "section": "Focus on language",
-     "page": 19,
-     "en": "player",
-     "de": "Spieler/in"
-    },
-    {
-     "id": "k6-u01-064",
-     "section": "Focus on language",
-     "page": 21,
-     "en": "(to) win, simple past: won",
-     "de": "gewinnen"
-    },
-    {
-     "id": "k6-u01-065",
-     "section": "Focus on language",
-     "page": 22,
-     "en": "rule",
-     "de": "Regel, Vorschrift"
-    },
-    {
-     "id": "k6-u01-066",
-     "section": "Focus on language",
-     "page": 22,
-     "en": "(to) wear, simple past: wore",
-     "de": "tragen, anhaben",
-     "deHint": "Kleidung",
-     "ex": "At some British schools students must wear a uniform."
-    },
-    {
-     "id": "k6-u01-067",
-     "section": "Focus on language",
-     "page": 22,
-     "en": "mustn't do",
-     "de": "nicht tun dürfen",
-     "ex": "You mustn't wear trainers at school.",
-     "enA": [
-      "mustn't do",
-      "must not do"
-     ]
-    },
-    {
-     "id": "k6-u01-068",
-     "section": "Focus on language",
-     "page": 22,
-     "en": "skirt",
-     "de": "Rock"
-    },
-    {
-     "id": "k6-u01-069",
-     "section": "Focus on language",
-     "page": 22,
-     "en": "etc.",
-     "de": "usw. (und so weiter)",
-     "enHint": "aus dem Lateinischen",
-     "deA": [
-      "usw",
-      "usw.",
-      "und so weiter"
-     ]
-    },
-    {
-     "id": "k6-u01-070",
-     "section": "Focus on language",
-     "page": 23,
-     "en": "Oh dear!",
-     "de": "Oje!"
-    },
-    {
-     "id": "k6-u01-071",
-     "section": "Focus on language",
-     "page": 23,
-     "en": "surprised",
-     "de": "überrascht"
     }
    ]
   }
  ],
- "contacts": []
+ "contacts": [
+  {
+   "id": "kffuqt1e0",
+   "name": "Herr Bier",
+   "email": "Mirko.Bier@franziskuswerk.de",
+   "signal": "",
+   "whatsapp": "",
+   "t": 1796915737084
+  }
+ ]
 }
